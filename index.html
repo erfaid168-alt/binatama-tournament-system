@@ -124,5 +124,18 @@
   © 2027 BINATAMA BUPATI CUP
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://udakwqudymrylmtuqkon.supabase.co/rest/v1/";
+  const SUPABASE_KEY = "sb_publishable_3ipKGKvPu6gkIIRZ8w1Mvw_jbN57zSc";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log("Koneksi Supabase siap digunakan");
+</script>
 </body>
 </html>
