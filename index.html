@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,9 +6,7 @@
 <title>Binatama Bupati Cup 2027</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -25,14 +22,8 @@ header {
   text-align: center;
 }
 
-header h1 {
-  margin: 0;
-  color: #facc15;
-}
-
-header p {
-  color: #cbd5e1;
-}
+header h1 { margin: 0; color: #facc15; }
+header p { color: #cbd5e1; }
 
 .hero {
   padding: 55px 20px;
@@ -40,14 +31,8 @@ header p {
   background: linear-gradient(145deg,#172554,#080d18);
 }
 
-.hero h2 {
-  font-size: 34px;
-}
-
-.hero p {
-  color: #cbd5e1;
-  line-height: 1.6;
-}
+.hero h2 { font-size: 34px; }
+.hero p { color: #cbd5e1; line-height: 1.6; }
 
 .container {
   padding: 25px 18px;
@@ -68,17 +53,9 @@ header p {
   border: 1px solid #334155;
 }
 
-.card {
-  text-align: center;
-}
-
-.card h3 {
-  color: #facc15;
-}
-
-.info {
-  line-height: 1.7;
-}
+.card { text-align: center; }
+.card h3 { color: #facc15; }
+.info { line-height: 1.7; }
 
 input, select {
   display: block;
@@ -90,10 +67,7 @@ input, select {
   font-size: 16px;
 }
 
-label {
-  display: block;
-  margin-top: 10px;
-}
+label { display: block; margin-top: 10px; }
 
 .btn {
   display: inline-block;
@@ -108,14 +82,30 @@ label {
   text-decoration: none;
 }
 
-.btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.btn-danger { background: #dc2626; color: white; }
+.btn-blue { background: #2563eb; color: white; }
 
 .message {
   overflow-wrap: anywhere;
   color: #facc15;
+}
+
+.team-item {
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.team-item h3 { color: #facc15; margin-top: 0; }
+
+.status {
+  color: #facc15;
+  font-weight: bold;
 }
 
 footer {
@@ -125,18 +115,11 @@ footer {
   background: #101a2d;
 }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
 @media(max-width:480px) {
-  .hero h2 {
-    font-size: 27px;
-  }
-
-  .cards {
-    grid-template-columns: repeat(2,1fr);
-  }
+  .hero h2 { font-size: 27px; }
+  .cards { grid-template-columns: repeat(2,1fr); }
 }
 </style>
 </head>
@@ -158,155 +141,151 @@ footer {
 
 <main class="container">
 
-  <h2 id="kategori">KATEGORI PERTANDINGAN</h2>
+<h2 id="kategori">KATEGORI PERTANDINGAN</h2>
 
-  <div class="cards">
-    <div class="card">
-      <h3>KU 9</h3>
-      <p>Kelahiran 2018</p>
-      <p>Sabtu, 23 Januari 2027</p>
-    </div>
-
-    <div class="card">
-      <h3>KU 10</h3>
-      <p>Kelahiran 2017</p>
-      <p>Minggu, 24 Januari 2027</p>
-    </div>
-
-    <div class="card">
-      <h3>KU 11</h3>
-      <p>Kelahiran 2016</p>
-      <p>Sabtu, 23 Januari 2027</p>
-    </div>
-
-    <div class="card">
-      <h3>KU 12</h3>
-      <p>Kelahiran 2015</p>
-      <p>Minggu, 24 Januari 2027</p>
-    </div>
+<div class="cards">
+  <div class="card">
+    <h3>KU 9</h3>
+    <p>Kelahiran 2018</p>
+    <p>Sabtu, 23 Januari 2027</p>
   </div>
 
-  <h2>INFORMASI PENDAFTARAN</h2>
-
-  <div class="info">
-    <p>• Pendaftaran untuk tim SSB.</p>
-    <p>• Kuota setiap kategori: 16 tim.</p>
-    <p>• Minimal pembayaran DP: 50%.</p>
-    <p>• Prioritas slot untuk tim yang membayar DP terlebih dahulu.</p>
-    <p>• Data pemain dan dokumen dikumpulkan melalui sistem online.</p>
+  <div class="card">
+    <h3>KU 10</h3>
+    <p>Kelahiran 2017</p>
+    <p>Minggu, 24 Januari 2027</p>
   </div>
+
+  <div class="card">
+    <h3>KU 11</h3>
+    <p>Kelahiran 2016</p>
+    <p>Sabtu, 23 Januari 2027</p>
+  </div>
+
+  <div class="card">
+    <h3>KU 12</h3>
+    <p>Kelahiran 2015</p>
+    <p>Minggu, 24 Januari 2027</p>
+  </div>
+</div>
+
+<h2>INFORMASI PENDAFTARAN</h2>
+
+<div class="info">
+  <p>• Pendaftaran untuk tim SSB.</p>
+  <p>• Kuota setiap kategori: 16 tim.</p>
+  <p>• Minimal pembayaran DP: 50%.</p>
+  <p>• Prioritas slot untuk tim yang membayar DP terlebih dahulu.</p>
+  <p>• Data pemain dan dokumen dikumpulkan melalui sistem online.</p>
+</div>
 
 </main>
 
-<!-- FORM PENDAFTARAN TIM -->
+<!-- PENDAFTARAN TIM -->
 <section class="container" id="pendaftaran-tim">
-  <h2>PENDAFTARAN TIM PESERTA</h2>
+<h2>PENDAFTARAN TIM PESERTA</h2>
 
-  <div class="info">
-    <form id="formTim">
+<div class="info">
+<form id="formTim">
 
-      <label>Nama SSB</label>
-      <input id="ssb_name" type="text"
-        placeholder="Nama SSB" required>
+  <label>Nama Tim</label>
+  <input id="team_name" type="text"
+    placeholder="Nama tim" required>
 
-      <label>Nama Tim</label>
-      <input id="team_name" type="text"
-        placeholder="Nama tim" required>
+  <label>Kategori</label>
+  <select id="category" required>
+    <option value="">Pilih kategori</option>
+    <option value="KU 9">KU 9 (2018)</option>
+    <option value="KU 10">KU 10 (2017)</option>
+    <option value="KU 11">KU 11 (2016)</option>
+    <option value="KU 12">KU 12 (2015)</option>
+  </select>
 
-      <label>Kategori</label>
-      <select id="category" required>
-        <option value="">Pilih kategori</option>
-        <option value="KU 9">KU 9 (2018)</option>
-        <option value="KU 10">KU 10 (2017)</option>
-        <option value="KU 11">KU 11 (2016)</option>
-        <option value="KU 12">KU 12 (2015)</option>
-      </select>
+  <label>Nama Manager</label>
+  <input id="manager_name" type="text"
+    placeholder="Nama manager" required>
 
-      <label>Nama Manager</label>
-      <input id="manager_name" type="text"
-        placeholder="Nama manager" required>
+  <label>Nomor WhatsApp</label>
+  <input id="whatsapp" type="tel"
+    placeholder="08xxxxxxxxxx" required>
 
-      <label>Nomor WhatsApp</label>
-      <input id="whatsapp" type="tel"
-        placeholder="08xxxxxxxxxx" required>
+  <button type="submit" class="btn" id="btnDaftar">
+    DAFTARKAN TIM
+  </button>
 
-      <button type="submit" class="btn" id="btnDaftar">
-        DAFTARKAN TIM
-      </button>
-
-      <p id="pesanTim" class="message"></p>
-
-    </form>
-  </div>
+  <p id="pesanTim" class="message"></p>
+</form>
+</div>
 </section>
 
 <footer>
-  BINATAMA TOURNAMENT SYSTEM<br>
-  © 2027 BINATAMA BUPATI CUP
+BINATAMA TOURNAMENT SYSTEM<br>
+© 2027 BINATAMA BUPATI CUP
 </footer>
 
 <!-- LOGIN ADMIN -->
 <section class="container" id="login-admin">
-  <h2>LOGIN ADMIN BINATAMA</h2>
+<h2>LOGIN ADMIN BINATAMA</h2>
 
-  <div class="info">
-    <input type="email" id="admin-email"
-      placeholder="Email admin">
+<div class="info">
+  <input type="email" id="admin-email"
+    placeholder="Email admin">
 
-    <input type="password" id="admin-password"
-      placeholder="Password admin">
+  <input type="password" id="admin-password"
+    placeholder="Password admin">
 
-    <button onclick="loginAdmin()" class="btn">
-      MASUK
-    </button>
+  <button onclick="loginAdmin()" class="btn">MASUK</button>
+  <button onclick="forgotPassword()" class="btn">LUPA PASSWORD</button>
 
-    <button onclick="forgotPassword()" class="btn">
-      LUPA PASSWORD
-    </button>
-
-    <p id="login-message" class="message"></p>
-  </div>
+  <p id="login-message" class="message"></p>
+</div>
 </section>
 
 <!-- RESET PASSWORD -->
 <section class="container" id="reset-password" hidden>
-  <h2>BUAT PASSWORD BARU</h2>
+<h2>BUAT PASSWORD BARU</h2>
 
-  <div class="info">
-    <input type="password" id="new-password"
-      placeholder="Password baru minimal 8 karakter">
+<div class="info">
+  <input type="password" id="new-password"
+    placeholder="Password baru minimal 8 karakter">
 
-    <button onclick="saveNewPassword()" class="btn">
-      SIMPAN PASSWORD
-    </button>
+  <button onclick="saveNewPassword()" class="btn">
+    SIMPAN PASSWORD
+  </button>
 
-    <p id="reset-message" class="message"></p>
-  </div>
+  <p id="reset-message" class="message"></p>
+</div>
 </section>
 
 <!-- DASHBOARD ADMIN -->
 <section class="container" id="dashboard-admin" hidden>
-  <h2>DASHBOARD ADMIN BINATAMA</h2>
+<h2>DASHBOARD ADMIN BINATAMA</h2>
 
-  <div class="info">
-    <h3>Selamat Datang, Admin!</h3>
-    <p>Binatama Bupati Cup 2027</p>
+<div class="info">
+  <h3>Selamat Datang, Admin!</h3>
+  <p>Binatama Bupati Cup 2027</p>
 
-    <button onclick="logoutAdmin()" class="btn">
-      KELUAR
-    </button>
-  </div>
+  <button onclick="loadTeams()" class="btn btn-blue">
+    MUAT ULANG DATA
+  </button>
+
+  <button onclick="logoutAdmin()" class="btn btn-danger">
+    KELUAR
+  </button>
+
+  <p id="dashboard-message" class="message"></p>
+  <div id="daftarTim"></div>
+</div>
 </section>
 
-<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL =
-  "https://udakwqudymrylmtuqkon.supabase.co";
+"https://udakwqudymrylmtuqkon.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_3ipKGKvPu6gkIIRZ8w1Mvw_jbN57zSc";
+"sb_publishable_3ipKGKvPu6gkIIRZ8w1Mvw_jbN57zSc";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -322,7 +301,6 @@ document.getElementById("formTim")
   const tombol = document.getElementById("btnDaftar");
 
   const dataTim = {
-    ssb_name: document.getElementById("ssb_name").value.trim(),
     team_name: document.getElementById("team_name").value.trim(),
     category: document.getElementById("category").value,
     manager_name: document.getElementById("manager_name").value.trim(),
@@ -354,6 +332,103 @@ document.getElementById("formTim")
     tombol.disabled = false;
   }
 });
+
+// TAMPILKAN DAFTAR TIM
+async function loadTeams() {
+  const daftar = document.getElementById("daftarTim");
+  const pesan = document.getElementById("dashboard-message");
+
+  daftar.replaceChildren();
+  pesan.textContent = "Memuat data pendaftaran...";
+
+  const { data, error } = await supabaseClient
+    .from("teams")
+    .select("id, created_at, team_name, category, manager_name, whatsapp, status")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    pesan.textContent = "Gagal mengambil data: " + error.message;
+    return;
+  }
+
+  pesan.textContent = "Jumlah tim terdaftar: " + data.length;
+
+  if (data.length === 0) {
+    daftar.textContent = "Belum ada tim yang mendaftar.";
+    return;
+  }
+
+  data.forEach(function(tim) {
+    const kartu = document.createElement("div");
+    kartu.className = "team-item";
+
+    const judul = document.createElement("h3");
+    judul.textContent = tim.team_name || "Tanpa nama";
+
+    const kategori = document.createElement("p");
+    kategori.textContent = "Kategori: " + (tim.category || "-");
+
+    const manager = document.createElement("p");
+    manager.textContent = "Manager: " + (tim.manager_name || "-");
+
+    const wa = document.createElement("p");
+    wa.textContent = "WhatsApp: " + (tim.whatsapp || "-");
+
+    const status = document.createElement("p");
+    status.className = "status";
+    status.textContent = "Status: " + (tim.status || "-");
+
+    const tombolVerifikasi = document.createElement("button");
+    tombolVerifikasi.className = "btn";
+    tombolVerifikasi.textContent = "VERIFIKASI";
+    tombolVerifikasi.onclick = function() {
+      updateStatus(tim.id, "Terverifikasi");
+    };
+
+    const tombolTolak = document.createElement("button");
+    tombolTolak.className = "btn btn-danger";
+    tombolTolak.textContent = "TOLAK";
+    tombolTolak.onclick = function() {
+      updateStatus(tim.id, "Ditolak");
+    };
+
+    kartu.append(
+      judul,
+      kategori,
+      manager,
+      wa,
+      status,
+      tombolVerifikasi,
+      tombolTolak
+    );
+
+    daftar.appendChild(kartu);
+  });
+}
+
+// UBAH STATUS TIM
+async function updateStatus(id, statusBaru) {
+  const pesan = document.getElementById("dashboard-message");
+
+  if (!confirm("Ubah status pendaftaran menjadi " + statusBaru + "?")) {
+    return;
+  }
+
+  pesan.textContent = "Memperbarui status...";
+
+  const { error } = await supabaseClient
+    .from("teams")
+    .update({ status: statusBaru })
+    .eq("id", id);
+
+  if (error) {
+    pesan.textContent = "Gagal mengubah status: " + error.message;
+    return;
+  }
+
+  pesan.textContent = "Status berhasil diperbarui.";
+  await loadTeams();
+}
 
 // LOGIN ADMIN
 async function loginAdmin() {
@@ -387,10 +462,29 @@ async function loginAdmin() {
     return;
   }
 
-  message.textContent = "Login admin berhasil!";
-
   document.getElementById("login-admin").hidden = true;
   document.getElementById("dashboard-admin").hidden = false;
+
+  await loadTeams();
+}
+
+// PERIKSA SESI ADMIN SAAT HALAMAN DIBUKA
+async function checkAdminSession() {
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) return;
+
+  const { data, error } =
+    await supabaseClient.rpc("is_admin");
+
+  if (!error && data === true) {
+    document.getElementById("login-admin").hidden = true;
+    document.getElementById("dashboard-admin").hidden = false;
+    await loadTeams();
+  } else {
+    await supabaseClient.auth.signOut();
+  }
 }
 
 // LUPA PASSWORD
@@ -408,7 +502,7 @@ async function forgotPassword() {
   const { error } =
     await supabaseClient.auth.resetPasswordForEmail(email, {
       redirectTo:
-        "https://erfaid168-alt.github.io/binatama-tournament-system/"
+      "https://erfaid168-alt.github.io/binatama-tournament-system/"
     });
 
   if (error) {
@@ -421,10 +515,11 @@ async function forgotPassword() {
 }
 
 // DETEKSI RESET PASSWORD
-supabaseClient.auth.onAuthStateChange((event, session) => {
+supabaseClient.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
     document.getElementById("reset-password").hidden = false;
     document.getElementById("login-admin").hidden = true;
+    document.getElementById("dashboard-admin").hidden = true;
   }
 });
 
@@ -471,6 +566,9 @@ async function logoutAdmin() {
   document.getElementById("login-message").textContent =
     "Anda sudah keluar.";
 }
+
+// JALANKAN PEMERIKSAAN SESI
+checkAdminSession();
 </script>
 
 </body>
