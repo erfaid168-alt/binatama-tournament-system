@@ -169,7 +169,18 @@
     <p id="login-message"></p>
   </div>
 </section>
+async function logoutAdmin() {
+  const { error } = await supabaseClient.auth.signOut();
 
+  if (error) {
+    alert("Gagal keluar dari akun.");
+    return;
+  }
+
+  document.getElementById("dashboard-admin").style.display = "none";
+  document.getElementById("login-admin").style.display = "block";
+  document.getElementById("login-message").textContent = "Anda sudah keluar.";
+}
 <script>
 async function loginAdmin() {
   const email = document.getElementById("admin-email").value;
@@ -195,8 +206,11 @@ async function loginAdmin() {
     message.textContent = "Akun ini bukan admin Binatama.";
     return;
   }
+message.textContent = "Login admin berhasil!";
 
-  message.textContent = "Login admin berhasil!";
+document.getElementById("login-admin").style.display = "none";
+document.getElementById("dashboard-admin").style.display = "block";
+  
 }
 async function forgotPassword() {
   const email = document.getElementById("admin-email").value;
@@ -264,5 +278,17 @@ async function saveNewPassword() {
   message.textContent = "Password berhasil diperbarui!";
 }
 </script>
+<section class="container" id="dashboard-admin" style="display:none;">
+  <h2>DASHBOARD ADMIN BINATAMA</h2>
+
+  <div class="info">
+    <h3>Selamat Datang, Admin!</h3>
+    <p>Binatama Bupati Cup 2027</p>
+
+    <button class="btn" onclick="logoutAdmin()">
+      KELUAR
+    </button>
+  </div>
+</section>
 </body>
 </html>
