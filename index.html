@@ -165,18 +165,7 @@
     <button onclick="forgotPassword()" class="btn">
   LUPA PASSWORD
 </button>
-async function logoutAdmin() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert("Gagal keluar dari akun.");
-    return;
-  }
-
-  document.getElementById("dashboard-admin").style.display = "none";
-  document.getElementById("login-admin").style.display = "block";
-  document.getElementById("login-message").textContent = "Anda sudah keluar.";
-}<script>
+<script>
 async function loginAdmin() {
   const email = document.getElementById("admin-email").value;
   const password = document.getElementById("admin-password").value;
@@ -285,5 +274,19 @@ async function saveNewPassword() {
     </button>
   </div>
 </section>
-</body>
+<script>
+async function logoutAdmin() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Gagal keluar dari akun.");
+    return;
+  }
+
+  document.getElementById("dashboard-admin").style.display = "none";
+  document.getElementById("login-admin").style.display = "block";
+  document.getElementById("login-message").textContent = "Anda sudah keluar.";
+}
+</script>
+  </body>
 </html>
