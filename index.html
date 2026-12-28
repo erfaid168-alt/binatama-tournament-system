@@ -162,6 +162,9 @@
     >
       MASUK
     </button>
+    <button onclick="forgotPassword()" class="btn">
+  LUPA PASSWORD
+</button>
 
     <p id="login-message"></p>
   </div>
@@ -194,6 +197,28 @@ async function loginAdmin() {
   }
 
   message.textContent = "Login admin berhasil!";
+}
+async function forgotPassword() {
+  const email = document.getElementById("admin-email").value;
+  const message = document.getElementById("login-message");
+
+  if (!email) {
+    message.textContent = "Masukkan email admin terlebih dahulu.";
+    return;
+  }
+
+  message.textContent = "Mengirim email pemulihan...";
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://erfaid168-alt.github.io/binatama-tournament-system/"
+  });
+
+  if (error) {
+    message.textContent = "Gagal mengirim email pemulihan: " + error.message;
+    return;
+  }
+
+  message.textContent = "Email pemulihan berhasil dikirim. Periksa kotak masuk email.";
 }
 </script>
 
