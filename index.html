@@ -335,7 +335,7 @@ document.getElementById("formTim")
 
   try {
     const { error } = await supabaseClient
-      .from("team")
+      .from("teams")
       .insert([dataTim]);
 
     if (error) {
