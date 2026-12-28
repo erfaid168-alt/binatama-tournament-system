@@ -360,6 +360,32 @@ async function logoutAdmin() {
   document.getElementById("login-message").textContent =
     "Anda sudah keluar.";
 }
+document.getElementById("formTim").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const pesan = document.getElementById("pesanTim");
+  pesan.textContent = "Sedang menyimpan data...";
+
+  const dataTim = {
+    ssb_name: document.getElementById("ssb_name").value.trim(),
+    team_name: document.getElementById("team_name").value.trim(),
+    category: document.getElementById("category").value,
+    manager_name: document.getElementById("manager_name").value.trim(),
+    whatsapp: document.getElementById("whatsapp").value.trim(),
+    status: "Menunggu Verifikasi"
+  };
+
+  const { error } = await supabaseClient
+    .from("team")
+    .insert([dataTim]);
+
+  if (error) {
+    pesan.textContent = "Gagal menyimpan: " + error.message;
+  } else {
+    pesan.textContent = "Pendaftaran tim berhasil dikirim!";
+    document.getElementById("formTim").reset();
+  }
+});
 </script>
 
 </body>
