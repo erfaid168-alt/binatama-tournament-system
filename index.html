@@ -196,45 +196,6 @@ async function loginAdmin() {
   message.textContent = "Login admin berhasil!";
 }
 </script>
-<section class="container" id="login-admin">
-  <h2>LOGIN ADMIN BINATAMA</h2>
-  <div class="info">
-    <input type="email" id="admin-email" placeholder="Email admin">
-    <input type="password" id="admin-password" placeholder="Password admin">
-    <button onclick="loginAdmin()" class="btn">MASUK</button>
-    <p id="login-message"></p>
-  </div>
-</section>
 
-<script>
-async function loginAdmin() {
-  const email = document.getElementById("admin-email").value;
-  const password = document.getElementById("admin-password").value;
-  const message = document.getElementById("login-message");
-
-  message.textContent = "Memeriksa akun...";
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = "Login gagal. Periksa email dan password.";
-    return;
-  }
-
-  const { data, error: adminError } =
-    await supabaseClient.rpc("is_admin");
-
-  if (adminError || data !== true) {
-    await supabaseClient.auth.signOut();
-    message.textContent = "Akun ini bukan admin Binatama.";
-    return;
-  }
-
-  message.textContent = "Login admin berhasil!";
-}
-</script>
 </body>
 </html>
