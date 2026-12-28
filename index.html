@@ -2,107 +2,143 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Binatama Bupati Cup 2027</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binatama Bupati Cup 2027</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #080d18;
-      color: white;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d18;
+  color: white;
+}
 
-    header {
-      padding: 22px 18px;
-      background: #101a2d;
-      border-bottom: 2px solid #eab308;
-      text-align: center;
-    }
+header {
+  padding: 22px 18px;
+  background: #101a2d;
+  border-bottom: 2px solid #eab308;
+  text-align: center;
+}
 
-    header h1 { margin: 0; color: #facc15; }
-    header p { color: #cbd5e1; }
+header h1 {
+  margin: 0;
+  color: #facc15;
+}
 
-    .hero {
-      padding: 65px 20px;
-      text-align: center;
-      background: linear-gradient(145deg,#172554,#080d18);
-    }
+header p {
+  color: #cbd5e1;
+}
 
-    .hero h2 { font-size: 34px; margin: 10px 0; }
-    .hero p { color: #cbd5e1; line-height: 1.6; }
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: linear-gradient(145deg,#172554,#080d18);
+}
 
-    .btn {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 14px 24px;
-      border: 0;
-      border-radius: 8px;
-      background: #eab308;
-      color: #111827;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-    }
+.hero h2 {
+  font-size: 34px;
+}
 
-    .container {
-      padding: 25px 18px;
-      max-width: 850px;
-      margin: auto;
-    }
+.hero p {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 14px;
-    }
+.container {
+  padding: 25px 18px;
+  max-width: 850px;
+  margin: auto;
+}
 
-    .card {
-      background: #172033;
-      padding: 22px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      text-align: center;
-    }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
 
-    .card h3 { color: #facc15; }
+.card, .info {
+  background: #172033;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
 
-    .info {
-      background: #172033;
-      padding: 22px;
-      border-radius: 12px;
-      line-height: 1.8;
-    }
+.card {
+  text-align: center;
+}
 
-    input {
-      width: 100%;
-      padding: 13px;
-      margin-bottom: 12px;
-      border-radius: 7px;
-      border: 1px solid #64748b;
-      font-size: 16px;
-    }
+.card h3 {
+  color: #facc15;
+}
 
-    .message {
-      overflow-wrap: anywhere;
-      color: #facc15;
-    }
+.info {
+  line-height: 1.7;
+}
 
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #94a3b8;
-      background: #101a2d;
-    }
+input, select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border-radius: 7px;
+  border: 1px solid #64748b;
+  font-size: 16px;
+}
 
-    @media(max-width:480px) {
-      .hero h2 { font-size: 27px; }
-      .cards { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+.btn {
+  display: inline-block;
+  margin: 8px 5px 8px 0;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #eab308;
+  color: #111827;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.message {
+  overflow-wrap: anywhere;
+  color: #facc15;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #94a3b8;
+  background: #101a2d;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width:480px) {
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+</style>
 </head>
 
 <body>
@@ -117,9 +153,11 @@
   <h2>BINATAMA<br>BUPATI CUP 2027</h2>
   <p>Ajang kompetisi dan pembinaan sepak bola usia dini.</p>
   <a class="btn" href="#kategori">LIHAT KATEGORI</a>
+  <a class="btn" href="#pendaftaran-tim">DAFTAR TIM</a>
 </section>
 
 <main class="container">
+
   <h2 id="kategori">KATEGORI PERTANDINGAN</h2>
 
   <div class="cards">
@@ -157,7 +195,50 @@
     <p>• Prioritas slot untuk tim yang membayar DP terlebih dahulu.</p>
     <p>• Data pemain dan dokumen dikumpulkan melalui sistem online.</p>
   </div>
+
 </main>
+
+<!-- FORM PENDAFTARAN TIM -->
+<section class="container" id="pendaftaran-tim">
+  <h2>PENDAFTARAN TIM PESERTA</h2>
+
+  <div class="info">
+    <form id="formTim">
+
+      <label>Nama SSB</label>
+      <input id="ssb_name" type="text"
+        placeholder="Nama SSB" required>
+
+      <label>Nama Tim</label>
+      <input id="team_name" type="text"
+        placeholder="Nama tim" required>
+
+      <label>Kategori</label>
+      <select id="category" required>
+        <option value="">Pilih kategori</option>
+        <option value="KU 9">KU 9 (2018)</option>
+        <option value="KU 10">KU 10 (2017)</option>
+        <option value="KU 11">KU 11 (2016)</option>
+        <option value="KU 12">KU 12 (2015)</option>
+      </select>
+
+      <label>Nama Manager</label>
+      <input id="manager_name" type="text"
+        placeholder="Nama manager" required>
+
+      <label>Nomor WhatsApp</label>
+      <input id="whatsapp" type="tel"
+        placeholder="08xxxxxxxxxx" required>
+
+      <button type="submit" class="btn" id="btnDaftar">
+        DAFTARKAN TIM
+      </button>
+
+      <p id="pesanTim" class="message"></p>
+
+    </form>
+  </div>
+</section>
 
 <footer>
   BINATAMA TOURNAMENT SYSTEM<br>
@@ -169,17 +250,11 @@
   <h2>LOGIN ADMIN BINATAMA</h2>
 
   <div class="info">
-    <input
-      type="email"
-      id="admin-email"
-      placeholder="Email admin"
-    >
+    <input type="email" id="admin-email"
+      placeholder="Email admin">
 
-    <input
-      type="password"
-      id="admin-password"
-      placeholder="Password admin"
-    >
+    <input type="password" id="admin-password"
+      placeholder="Password admin">
 
     <button onclick="loginAdmin()" class="btn">
       MASUK
@@ -193,20 +268,13 @@
   </div>
 </section>
 
-<!-- FORM RESET PASSWORD -->
-<section
-  class="container"
-  id="reset-password"
-  style="display:none;"
->
+<!-- RESET PASSWORD -->
+<section class="container" id="reset-password" hidden>
   <h2>BUAT PASSWORD BARU</h2>
 
   <div class="info">
-    <input
-      type="password"
-      id="new-password"
-      placeholder="Masukkan password baru"
-    >
+    <input type="password" id="new-password"
+      placeholder="Password baru minimal 8 karakter">
 
     <button onclick="saveNewPassword()" class="btn">
       SIMPAN PASSWORD
@@ -217,11 +285,7 @@
 </section>
 
 <!-- DASHBOARD ADMIN -->
-<section
-  class="container"
-  id="dashboard-admin"
-  style="display:none;"
->
+<section class="container" id="dashboard-admin" hidden>
   <h2>DASHBOARD ADMIN BINATAMA</h2>
 
   <div class="info">
@@ -238,17 +302,62 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://udakwqudymrylmtuqkon.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3ipKGKvPu6gkIIRZ8w1Mvw_jbN57zSc";
+const SUPABASE_URL =
+  "https://udakwqudymrylmtuqkon.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_3ipKGKvPu6gkIIRZ8w1Mvw_jbN57zSc";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
+// PENDAFTARAN TIM
+document.getElementById("formTim")
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const pesan = document.getElementById("pesanTim");
+  const tombol = document.getElementById("btnDaftar");
+
+  const dataTim = {
+    ssb_name: document.getElementById("ssb_name").value.trim(),
+    team_name: document.getElementById("team_name").value.trim(),
+    category: document.getElementById("category").value,
+    manager_name: document.getElementById("manager_name").value.trim(),
+    whatsapp: document.getElementById("whatsapp").value.trim(),
+    status: "Menunggu Verifikasi"
+  };
+
+  tombol.disabled = true;
+  pesan.textContent = "Sedang mengirim pendaftaran...";
+
+  try {
+    const { error } = await supabaseClient
+      .from("team")
+      .insert([dataTim]);
+
+    if (error) {
+      pesan.textContent = "Pendaftaran gagal: " + error.message;
+      return;
+    }
+
+    pesan.textContent =
+      "Pendaftaran berhasil dikirim. Terima kasih!";
+
+    document.getElementById("formTim").reset();
+
+  } catch (err) {
+    pesan.textContent = "Terjadi kesalahan koneksi.";
+  } finally {
+    tombol.disabled = false;
+  }
+});
+
 // LOGIN ADMIN
 async function loginAdmin() {
-  const email = document.getElementById("admin-email").value;
+  const email = document.getElementById("admin-email").value.trim();
   const password = document.getElementById("admin-password").value;
   const message = document.getElementById("login-message");
 
@@ -280,13 +389,13 @@ async function loginAdmin() {
 
   message.textContent = "Login admin berhasil!";
 
-  document.getElementById("login-admin").style.display = "none";
-  document.getElementById("dashboard-admin").style.display = "block";
+  document.getElementById("login-admin").hidden = true;
+  document.getElementById("dashboard-admin").hidden = false;
 }
 
 // LUPA PASSWORD
 async function forgotPassword() {
-  const email = document.getElementById("admin-email").value;
+  const email = document.getElementById("admin-email").value.trim();
   const message = document.getElementById("login-message");
 
   if (!email) {
@@ -303,8 +412,7 @@ async function forgotPassword() {
     });
 
   if (error) {
-    message.textContent =
-      "Gagal mengirim email: " + error.message;
+    message.textContent = "Gagal: " + error.message;
     return;
   }
 
@@ -312,18 +420,21 @@ async function forgotPassword() {
     "Email pemulihan berhasil dikirim. Periksa Gmail.";
 }
 
-// DETEKSI PEMULIHAN PASSWORD
+// DETEKSI RESET PASSWORD
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
-    document.getElementById("reset-password").style.display = "block";
-    document.getElementById("login-admin").style.display = "none";
+    document.getElementById("reset-password").hidden = false;
+    document.getElementById("login-admin").hidden = true;
   }
 });
 
 // SIMPAN PASSWORD BARU
 async function saveNewPassword() {
-  const password = document.getElementById("new-password").value;
-  const message = document.getElementById("reset-message");
+  const password =
+    document.getElementById("new-password").value;
+
+  const message =
+    document.getElementById("reset-message");
 
   if (password.length < 8) {
     message.textContent = "Password minimal 8 karakter.";
@@ -342,7 +453,6 @@ async function saveNewPassword() {
   }
 
   message.textContent = "Password berhasil diperbarui!";
-
   document.getElementById("new-password").value = "";
 }
 
@@ -355,37 +465,12 @@ async function logoutAdmin() {
     return;
   }
 
-  document.getElementById("dashboard-admin").style.display = "none";
-  document.getElementById("login-admin").style.display = "block";
+  document.getElementById("dashboard-admin").hidden = true;
+  document.getElementById("login-admin").hidden = false;
+
   document.getElementById("login-message").textContent =
     "Anda sudah keluar.";
 }
-document.getElementById("formTim").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const pesan = document.getElementById("pesanTim");
-  pesan.textContent = "Sedang menyimpan data...";
-
-  const dataTim = {
-    ssb_name: document.getElementById("ssb_name").value.trim(),
-    team_name: document.getElementById("team_name").value.trim(),
-    category: document.getElementById("category").value,
-    manager_name: document.getElementById("manager_name").value.trim(),
-    whatsapp: document.getElementById("whatsapp").value.trim(),
-    status: "Menunggu Verifikasi"
-  };
-
-  const { error } = await supabaseClient
-    .from("team")
-    .insert([dataTim]);
-
-  if (error) {
-    pesan.textContent = "Gagal menyimpan: " + error.message;
-  } else {
-    pesan.textContent = "Pendaftaran tim berhasil dikirim!";
-    document.getElementById("formTim").reset();
-  }
-});
 </script>
 
 </body>
