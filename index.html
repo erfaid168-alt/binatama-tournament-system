@@ -137,5 +137,64 @@
 
   console.log("Koneksi Supabase siap digunakan");
 </script>
+<section class="container" id="login-admin">
+  <h2>LOGIN ADMIN BINATAMA</h2>
+
+  <div class="info">
+    <input
+      type="email"
+      id="admin-email"
+      placeholder="Email admin"
+      style="width:100%;padding:13px;margin-bottom:12px;"
+    >
+
+    <input
+      type="password"
+      id="admin-password"
+      placeholder="Password admin"
+      style="width:100%;padding:13px;margin-bottom:12px;"
+    >
+
+    <button
+      onclick="loginAdmin()"
+      class="btn"
+      style="border:0;cursor:pointer;"
+    >
+      MASUK
+    </button>
+
+    <p id="login-message"></p>
+  </div>
+</section>
+
+<script>
+async function loginAdmin() {
+  const email = document.getElementById("admin-email").value;
+  const password = document.getElementById("admin-password").value;
+  const message = document.getElementById("login-message");
+
+  message.textContent = "Memeriksa akun...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Login gagal. Periksa email dan password.";
+    return;
+  }
+
+  const { data: admin, error: adminError } = await supabaseClient.rpc("is_admin");
+
+  if (adminError || admin !== true) {
+    await supabaseClient.auth.signOut();
+    message.textContent = "Akun ini bukan admin Binatama.";
+    return;
+  }
+
+  message.textContent = "Login admin berhasil!";
+}
+</script>
 </body>
 </html>
