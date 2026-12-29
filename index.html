@@ -555,8 +555,26 @@ async function uploadPlayerDocument(playerId,documentType,input,button){
     pesan.textContent=data.message||"Dokumen berhasil diunggah.";
     input.value="";
     await loadManagerPlayers();
-  }catch(err){
-    pesan.textContent="Gagal mengunggah: "+(err.message||String(err));
+  
+}catch(err){
+  let detail = err?.message || String(err);
+
+  try {
+    if (err?.context && typeof err.context.clone === "function") {
+      const response = err.context.clone();
+      const body = await response.json();
+
+      if (body?.error) {
+        detail = body.error;
+      } else if (body?.message) {
+        detail = body.message;
+      }
+    }
+  } catch (_) {}
+
+  pesan.textContent = "Gagal mengunggah: " + detail;
+}
+
   }finally{
     button.disabled=false;
     button.textContent="UNGGAH DOKUMEN";
