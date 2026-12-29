@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,11 +21,7 @@ header p{color:#cbd5e1}
 .card{text-align:center}
 .card h3{color:#facc15}
 .info{line-height:1.7}
-input,select{
-display:block;width:100%;padding:13px;margin:8px 0 15px;
-border-radius:7px;border:1px solid #64748b;font-size:16px;
-background:white;color:#111827;min-width:0
-}
+input,select{display:block;width:100%;padding:13px;margin:8px 0 15px;border-radius:7px;border:1px solid #64748b;font-size:16px;background:white;color:#111827;min-width:0}
 label{display:block;margin-top:10px}
 .btn{display:inline-block;margin:8px 5px 8px 0;padding:14px 20px;border:0;border-radius:8px;background:#eab308;color:#111827;font-weight:bold;cursor:pointer;text-decoration:none}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -39,6 +36,8 @@ footer{padding:25px;text-align:center;color:#94a3b8;background:#101a2d}
 .search-box{margin-top:15px}
 .player-actions{display:flex;flex-wrap:wrap;gap:5px}
 .player-actions .btn{flex:1;min-width:100px}
+.date-selects{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
+.date-selects select{margin-top:8px}
 @media(max-width:480px){
 .hero h2{font-size:27px}
 .cards{grid-template-columns:repeat(2,1fr)}
@@ -65,30 +64,13 @@ footer{padding:25px;text-align:center;color:#94a3b8;background:#101a2d}
 </section>
 
 <main class="container" id="site-main">
-
 <h2 id="kategori">KATEGORI PERTANDINGAN</h2>
 
 <div class="cards">
-<div class="card">
-<h3>KU 9</h3>
-<p>Kelahiran 2018</p>
-<p>Sabtu, 23 Januari 2027</p>
-</div>
-<div class="card">
-<h3>KU 10</h3>
-<p>Kelahiran 2017</p>
-<p>Minggu, 24 Januari 2027</p>
-</div>
-<div class="card">
-<h3>KU 11</h3>
-<p>Kelahiran 2016</p>
-<p>Sabtu, 23 Januari 2027</p>
-</div>
-<div class="card">
-<h3>KU 12</h3>
-<p>Kelahiran 2015</p>
-<p>Minggu, 24 Januari 2027</p>
-</div>
+<div class="card"><h3>KU 9</h3><p>Kelahiran 2018</p><p>Sabtu, 23 Januari 2027</p></div>
+<div class="card"><h3>KU 10</h3><p>Kelahiran 2017</p><p>Minggu, 24 Januari 2027</p></div>
+<div class="card"><h3>KU 11</h3><p>Kelahiran 2016</p><p>Sabtu, 23 Januari 2027</p></div>
+<div class="card"><h3>KU 12</h3><p>Kelahiran 2015</p><p>Minggu, 24 Januari 2027</p></div>
 </div>
 
 <h2>INFORMASI PENDAFTARAN</h2>
@@ -139,8 +121,8 @@ BINATAMA TOURNAMENT SYSTEM<br>
 <div class="info">
 <input type="email" id="admin-email" placeholder="Email admin">
 <input type="password" id="admin-password" placeholder="Password admin">
-<button onclick="loginAdmin()" class="btn" id="btnLogin">MASUK</button>
-<button onclick="forgotPassword()" class="btn">LUPA PASSWORD</button>
+<button type="button" onclick="loginAdmin()" class="btn" id="btnLogin">MASUK</button>
+<button type="button" onclick="forgotPassword()" class="btn">LUPA PASSWORD</button>
 <p id="login-message" class="message"></p>
 </div>
 </section>
@@ -149,7 +131,7 @@ BINATAMA TOURNAMENT SYSTEM<br>
 <h2>BUAT PASSWORD BARU</h2>
 <div class="info">
 <input type="password" id="new-password" placeholder="Password baru minimal 8 karakter">
-<button onclick="saveNewPassword()" class="btn">SIMPAN PASSWORD</button>
+<button type="button" onclick="saveNewPassword()" class="btn">SIMPAN PASSWORD</button>
 <p id="reset-message" class="message"></p>
 </div>
 </section>
@@ -159,66 +141,64 @@ BINATAMA TOURNAMENT SYSTEM<br>
 <div class="info">
 <h3>Selamat Datang, Admin!</h3>
 <p>Binatama Bupati Cup 2027</p>
-<button onclick="loadTeams()" class="btn btn-blue">MUAT ULANG DATA</button>
-<button onclick="logoutAdmin()" class="btn btn-danger">KELUAR</button>
+<button type="button" onclick="loadTeams()" class="btn btn-blue">MUAT ULANG DATA</button>
+<button type="button" onclick="logoutAdmin()" class="btn btn-danger">KELUAR</button>
 <p id="dashboard-message" class="message"></p>
 <div id="daftarTim"></div>
 </div>
 </section>
 
-<!-- PORTAL MANAGER -->
 <section class="container" id="manager-page" hidden>
 <h2>PORTAL MANAGER BINATAMA</h2>
-
 <div class="info">
 <h3 id="manager-team-name"></h3>
 <p id="manager-category"></p>
 <p id="manager-name"></p>
-
 <hr>
-
 <h3>DAFTAR PEMAIN</h3>
 
 <form id="formPemain">
-
 <label>Nama Pemain</label>
 <input id="player-name" type="text" placeholder="Nama lengkap pemain" required>
 
-<label for="birth-date">Tanggal Lahir</label>
-<input
-  id="birth-date"
-  type="date"
-  min="2013-01-01"
-  max="2021-12-31"
-  required
->
+<label>Tanggal Lahir</label>
+<div class="date-selects">
+<select id="birth-day" required>
+<option value="">Tanggal</option>
+</select>
+<select id="birth-month" required>
+<option value="">Bulan</option>
+<option value="01">Januari</option>
+<option value="02">Februari</option>
+<option value="03">Maret</option>
+<option value="04">April</option>
+<option value="05">Mei</option>
+<option value="06">Juni</option>
+<option value="07">Juli</option>
+<option value="08">Agustus</option>
+<option value="09">September</option>
+<option value="10">Oktober</option>
+<option value="11">November</option>
+<option value="12">Desember</option>
+</select>
+<select id="birth-year" required>
+<option value="">Tahun</option>
+</select>
+</div>
 
 <label>Nomor Punggung</label>
 <input id="player-number" type="number" min="1" max="99" placeholder="Nomor punggung" required>
 
 <button type="submit" class="btn" id="btnPemain">TAMBAH PEMAIN</button>
 <button type="button" class="btn btn-danger" id="btnBatalEdit" onclick="cancelEdit()" hidden>BATAL EDIT</button>
-
 </form>
 
 <p id="manager-message" class="message"></p>
-
 <hr>
-
 <h3>DATA PEMAIN TERDAFTAR</h3>
-
-<input
-type="search"
-id="search-player"
-class="search-box"
-placeholder="Cari nama pemain..."
-oninput="renderManagerPlayers()"
->
-
+<input type="search" id="search-player" class="search-box" placeholder="Cari nama pemain..." oninput="renderManagerPlayers()">
 <p id="player-count" class="message"></p>
-
 <div id="manager-players"></div>
-
 </div>
 </section>
 
@@ -227,10 +207,8 @@ oninput="renderManagerPlayers()"
 <script>
 "use strict";
 
-
-// KONEKSI SUPABASE
+/* KONEKSI SUPABASE - HANYA SATU KALI */
 const SUPABASE_URL = "https://udakwqudymrylmtuqkon.supabase.co";
-
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVkYWt3cXVkeW1yeWxtdHVxa29uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NTU3MDAsImV4cCI6MjExNDAzMTcwMH0.TKwxefCftX_1DMpLFrhh9TuPvV1HtmdWL0zk0AU49mc";
 
 if (!window.supabase) {
@@ -238,89 +216,67 @@ if (!window.supabase) {
   throw new Error("Supabase library tidak ditemukan.");
 }
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-if (!window.supabase) {
-  alert("Koneksi library Supabase gagal. Periksa koneksi internet.");
-  throw new Error("Supabase library tidak ditemukan.");
-}
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const managerToken = new URLSearchParams(location.search).get("manager");
 let currentManagerTeam = null;
 let managerPlayers = [];
 let editingPlayerId = null;
 
+/* PILIHAN TANGGAL LAHIR */
+const birthDay = document.getElementById("birth-day");
+const birthMonth = document.getElementById("birth-month");
+const birthYear = document.getElementById("birth-year");
 
-// PILIHAN DAN VALIDASI TANGGAL LAHIR
-const birthDateInput = document.getElementById("birth-date");
-
-function getBirthDate() {
-  const value = birthDateInput.value;
-
-  if (!value) {
-    return {
-      valid: false,
-      message: "Pilih tanggal lahir pemain."
-    };
-  }
-
-  const tanggal = new Date(value + "T00:00:00");
-
-  if (
-    Number.isNaN(tanggal.getTime()) ||
-    tanggal.toISOString().slice(0, 10) !== value
-  ) {
-    return {
-      valid: false,
-      message: "Tanggal lahir tidak valid."
-    };
-  }
-
-  const year = tanggal.getFullYear();
-
-  if (year < 2013 || year > 2021) {
-    return {
-      valid: false,
-      message: "Tahun lahir harus antara 2013 sampai 2021."
-    };
-  }
-
-  return {
-    valid: true,
-    value
-  };
+for (let i = 1; i <= 31; i++) {
+  birthDay.add(new Option(String(i), String(i).padStart(2, "0")));
 }
 
+for (let i = 2021; i >= 2013; i--) {
+  birthYear.add(new Option(String(i), String(i)));
+}
 
-// TAMPILKAN HALAMAN MANAGER
+function setBirthDate(value) {
+  if (!value) return;
+  const parts = String(value).slice(0, 10).split("-");
+  if (parts.length !== 3) return;
+  birthYear.value = parts[0];
+  birthMonth.value = parts[1];
+  birthDay.value = parts[2];
+}
+
+function getBirthDate() {
+  const day = birthDay.value;
+  const month = birthMonth.value;
+  const year = birthYear.value;
+
+  if (!day || !month || !year) {
+    return {valid:false, message:"Pilih tanggal, bulan, dan tahun lahir pemain."};
+  }
+
+  const date = new Date(Number(year), Number(month)-1, Number(day));
+  if (
+    date.getFullYear() !== Number(year) ||
+    date.getMonth() !== Number(month)-1 ||
+    date.getDate() !== Number(day)
+  ) {
+    return {valid:false, message:"Tanggal lahir tidak valid."};
+  }
+
+  return {valid:true, value:year+"-"+month+"-"+day};
+}
+
+/* TAMPILKAN HALAMAN MANAGER */
 function showManagerPage() {
   [
-    "site-header",
-    "site-hero",
-    "site-main",
-    "pendaftaran-tim",
-    "site-footer",
-    "login-admin",
-    "reset-password",
-    "dashboard-admin"
-  ].forEach(id => {
-    document.getElementById(id).hidden = true;
-  });
+    "site-header","site-hero","site-main","pendaftaran-tim",
+    "site-footer","login-admin","reset-password","dashboard-admin"
+  ].forEach(id => document.getElementById(id).hidden = true);
 
   document.getElementById("manager-page").hidden = false;
 }
 
-
-// PENDAFTARAN TIM
+/* PENDAFTARAN TIM */
 document.getElementById("formTim").addEventListener("submit", async function(e) {
   e.preventDefault();
 
@@ -339,25 +295,21 @@ document.getElementById("formTim").addEventListener("submit", async function(e) 
   pesan.textContent = "Sedang mengirim pendaftaran...";
 
   try {
-    const { error } = await supabaseClient.from("teams").insert([dataTim]);
-
+    const {error} = await supabaseClient.from("teams").insert([dataTim]);
     if (error) {
       pesan.textContent = "Pendaftaran gagal: " + error.message;
       return;
     }
-
     pesan.textContent = "Pendaftaran berhasil dikirim. Terima kasih!";
     this.reset();
-
-  } catch (err) {
+  } catch(err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
   } finally {
     tombol.disabled = false;
   }
 });
 
-
-// LOGIN ADMIN
+/* LOGIN ADMIN */
 async function loginAdmin() {
   const email = document.getElementById("admin-email").value.trim();
   const password = document.getElementById("admin-password").value;
@@ -373,18 +325,13 @@ async function loginAdmin() {
   message.textContent = "Memeriksa akun...";
 
   try {
-    const { error: loginError } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
+    const {error:loginError} = await supabaseClient.auth.signInWithPassword({email,password});
     if (loginError) {
       message.textContent = "Login gagal: " + loginError.message;
       return;
     }
 
-    const { data, error: adminError } = await supabaseClient.rpc("is_admin");
-
+    const {data,error:adminError} = await supabaseClient.rpc("is_admin");
     if (adminError) {
       message.textContent = "Gagal memeriksa hak admin: " + adminError.message;
       await supabaseClient.auth.signOut();
@@ -397,30 +344,25 @@ async function loginAdmin() {
       return;
     }
 
-    message.textContent = "Login berhasil.";
     document.getElementById("login-admin").hidden = true;
     document.getElementById("dashboard-admin").hidden = false;
-
+    message.textContent = "Login berhasil.";
     await loadTeams();
 
-  } catch (err) {
+  } catch(err) {
     message.textContent = "Terjadi kesalahan: " + err.message;
   } finally {
     tombol.disabled = false;
   }
 }
 
-
-// PERIKSA SESI ADMIN
+/* PERIKSA SESI ADMIN */
 async function checkAdminSession() {
   try {
-    const { data: sessionData, error: sessionError } =
-      await supabaseClient.auth.getSession();
-
+    const {data:sessionData,error:sessionError} = await supabaseClient.auth.getSession();
     if (sessionError || !sessionData.session) return;
 
-    const { data, error } = await supabaseClient.rpc("is_admin");
-
+    const {data,error} = await supabaseClient.rpc("is_admin");
     if (!error && data === true) {
       document.getElementById("login-admin").hidden = true;
       document.getElementById("dashboard-admin").hidden = false;
@@ -428,25 +370,22 @@ async function checkAdminSession() {
     } else {
       await supabaseClient.auth.signOut();
     }
-  } catch (err) {
-    console.error("Pemeriksaan sesi gagal:", err);
+  } catch(err) {
+    console.error("Pemeriksaan sesi gagal:",err);
   }
 }
 
-
-// DASHBOARD DAFTAR TIM
+/* DASHBOARD TIM */
 async function loadTeams() {
   const daftar = document.getElementById("daftarTim");
   const pesan = document.getElementById("dashboard-message");
-
   daftar.replaceChildren();
   pesan.textContent = "Memuat data pendaftaran...";
 
   try {
-    const { data, error } = await supabaseClient
-      .from("teams")
-      .select("id, created_at, team_name, category, manager_name, whatsapp, status")
-      .order("created_at", { ascending: false });
+    const {data,error} = await supabaseClient.from("teams")
+      .select("id,created_at,team_name,category,manager_name,whatsapp,status")
+      .order("created_at",{ascending:false});
 
     if (error) {
       pesan.textContent = "Gagal mengambil data: " + error.message;
@@ -454,7 +393,6 @@ async function loadTeams() {
     }
 
     pesan.textContent = "Jumlah tim terdaftar: " + data.length;
-
     if (!data.length) {
       daftar.textContent = "Belum ada tim yang mendaftar.";
       return;
@@ -480,49 +418,45 @@ async function loadTeams() {
       status.className = "status";
       status.textContent = "Status: " + (tim.status || "-");
 
-      kartu.append(judul, kategori, manager, wa, status);
+      kartu.append(judul,kategori,manager,wa,status);
 
       if (tim.status !== "Terverifikasi") {
         const verifikasi = document.createElement("button");
         verifikasi.className = "btn";
         verifikasi.textContent = "VERIFIKASI";
-        verifikasi.onclick = () => updateStatus(tim.id, "Terverifikasi");
+        verifikasi.onclick = () => updateStatus(tim.id,"Terverifikasi");
 
         const tolak = document.createElement("button");
         tolak.className = "btn btn-danger";
         tolak.textContent = "TOLAK";
-        tolak.onclick = () => updateStatus(tim.id, "Ditolak");
+        tolak.onclick = () => updateStatus(tim.id,"Ditolak");
 
-        kartu.append(verifikasi, tolak);
+        kartu.append(verifikasi,tolak);
       } else {
         const linkButton = document.createElement("button");
         linkButton.className = "btn btn-blue";
         linkButton.textContent = "BUAT / LIHAT LINK MANAGER";
-        linkButton.onclick = () => createManagerLink(tim.id, kartu);
+        linkButton.onclick = () => createManagerLink(tim.id,kartu);
         kartu.append(linkButton);
       }
 
       daftar.append(kartu);
     }
-
-  } catch (err) {
+  } catch(err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
-
-// UBAH STATUS TIM
-async function updateStatus(id, statusBaru) {
+/* UBAH STATUS TIM */
+async function updateStatus(id,statusBaru) {
   if (!confirm("Ubah status menjadi " + statusBaru + "?")) return;
 
   const pesan = document.getElementById("dashboard-message");
   pesan.textContent = "Memperbarui status...";
 
   try {
-    const { error } = await supabaseClient
-      .from("teams")
-      .update({ status: statusBaru })
-      .eq("id", id);
+    const {error} = await supabaseClient.from("teams")
+      .update({status:statusBaru}).eq("id",id);
 
     if (error) {
       pesan.textContent = "Gagal mengubah status: " + error.message;
@@ -531,24 +465,19 @@ async function updateStatus(id, statusBaru) {
 
     pesan.textContent = "Status berhasil diperbarui.";
     await loadTeams();
-
-  } catch (err) {
+  } catch(err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
-
-// BUAT ATAU AMBIL LINK MANAGER
-async function createManagerLink(teamId, kartu) {
+/* LINK MANAGER */
+async function createManagerLink(teamId,kartu) {
   const pesan = document.getElementById("dashboard-message");
   pesan.textContent = "Memeriksa link manager...";
 
   try {
-    const { data: existing, error: readError } = await supabaseClient
-      .from("manager_links")
-      .select("access_token,is_active")
-      .eq("team_id", teamId)
-      .maybeSingle();
+    const {data:existing,error:readError} = await supabaseClient.from("manager_links")
+      .select("access_token,is_active").eq("team_id",teamId).maybeSingle();
 
     if (readError) {
       pesan.textContent = "Gagal memeriksa link: " + readError.message;
@@ -559,36 +488,26 @@ async function createManagerLink(teamId, kartu) {
 
     if (existing) {
       token = existing.access_token;
-
       if (!existing.is_active) {
-        const { error } = await supabaseClient
-          .from("manager_links")
-          .update({ is_active: true })
-          .eq("team_id", teamId);
-
+        const {error} = await supabaseClient.from("manager_links")
+          .update({is_active:true}).eq("team_id",teamId);
         if (error) {
           pesan.textContent = "Gagal mengaktifkan link: " + error.message;
           return;
         }
       }
     } else {
-      const { data, error } = await supabaseClient
-        .from("manager_links")
-        .insert({ team_id: teamId })
-        .select("access_token")
-        .single();
+      const {data,error} = await supabaseClient.from("manager_links")
+        .insert({team_id:teamId}).select("access_token").single();
 
       if (error) {
         pesan.textContent = "Gagal membuat link: " + error.message;
         return;
       }
-
       token = data.access_token;
     }
 
-    const url = location.origin + location.pathname +
-      "?manager=" + encodeURIComponent(token);
-
+    const url = location.origin + location.pathname + "?manager=" + encodeURIComponent(token);
     let area = kartu.querySelector(".manager-link-area");
 
     if (!area) {
@@ -610,7 +529,6 @@ async function createManagerLink(teamId, kartu) {
     const salin = document.createElement("button");
     salin.className = "btn";
     salin.textContent = "SALIN LINK";
-
     salin.onclick = async () => {
       try {
         await navigator.clipboard.writeText(url);
@@ -621,16 +539,14 @@ async function createManagerLink(teamId, kartu) {
       }
     };
 
-    area.append(label, input, salin);
+    area.append(label,input,salin);
     pesan.textContent = "Link manager siap digunakan.";
-
-  } catch (err) {
+  } catch(err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
-
-// HALAMAN MANAGER
+/* HALAMAN MANAGER */
 async function loadManagerPage() {
   showManagerPage();
 
@@ -643,9 +559,7 @@ async function loadManagerPage() {
   }
 
   try {
-    const { data, error } = await supabaseClient.rpc("get_manager_team", {
-      p_token: managerToken
-    });
+    const {data,error} = await supabaseClient.rpc("get_manager_team",{p_token:managerToken});
 
     if (error || !data || data.length === 0) {
       pesan.textContent = error
@@ -656,38 +570,25 @@ async function loadManagerPage() {
 
     currentManagerTeam = data[0];
 
-    document.getElementById("manager-team-name").textContent =
-      "Tim: " + currentManagerTeam.team_name;
-
-    document.getElementById("manager-category").textContent =
-      "Kategori: " + currentManagerTeam.category;
-
-    document.getElementById("manager-name").textContent =
-      "Manager: " + currentManagerTeam.manager_name;
+    document.getElementById("manager-team-name").textContent = "Tim: " + currentManagerTeam.team_name;
+    document.getElementById("manager-category").textContent = "Kategori: " + currentManagerTeam.category;
+    document.getElementById("manager-name").textContent = "Manager: " + currentManagerTeam.manager_name;
 
     pesan.textContent = "Link aktif. Silakan isi daftar pemain.";
-
     await loadManagerPlayers();
-
-  } catch (err) {
+  } catch(err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
-
-// MEMUAT DATA PEMAIN DENGAN ID
+/* MUAT PEMAIN */
 async function loadManagerPlayers() {
   const daftar = document.getElementById("manager-players");
   const pesan = document.getElementById("manager-message");
-
   daftar.replaceChildren();
 
   try {
-    const { data, error } = await supabaseClient.rpc(
-      "get_manager_players_v2",
-      { p_token: managerToken }
-    );
-
+    const {data,error} = await supabaseClient.rpc("get_manager_players_v2",{p_token:managerToken});
     if (error) {
       pesan.textContent = "Gagal memuat pemain: " + error.message;
       return;
@@ -695,14 +596,12 @@ async function loadManagerPlayers() {
 
     managerPlayers = data || [];
     renderManagerPlayers();
-
-  } catch (err) {
+  } catch(err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
-
-// MENAMPILKAN DAN MENCARI PEMAIN
+/* TAMPILKAN DAN CARI PEMAIN */
 function renderManagerPlayers() {
   const daftar = document.getElementById("manager-players");
   const pencarian = document.getElementById("search-player");
@@ -711,30 +610,25 @@ function renderManagerPlayers() {
   daftar.replaceChildren();
 
   const keyword = pencarian.value.trim().toLowerCase();
-
-  const hasil = managerPlayers.filter(pemain =>
-    (pemain.player_name || "").toLowerCase().includes(keyword)
+  const hasil = managerPlayers.filter(p =>
+    (p.player_name || "").toLowerCase().includes(keyword)
   );
 
-  penghitung.textContent =
-    "Jumlah pemain: " + managerPlayers.length +
-    " | Hasil pencarian: " + hasil.length;
+  penghitung.textContent = "Jumlah pemain: " + managerPlayers.length + " | Hasil pencarian: " + hasil.length;
 
   if (!hasil.length) {
     const kosong = document.createElement("p");
-    kosong.textContent = managerPlayers.length
-      ? "Pemain tidak ditemukan."
-      : "Belum ada pemain yang ditambahkan.";
+    kosong.textContent = managerPlayers.length ? "Pemain tidak ditemukan." : "Belum ada pemain yang ditambahkan.";
     daftar.append(kosong);
     return;
   }
 
-  hasil.forEach((pemain, index) => {
+  hasil.forEach((pemain,index) => {
     const kartu = document.createElement("div");
     kartu.className = "team-item";
 
     const nama = document.createElement("h3");
-    nama.textContent = (index + 1) + ". " + pemain.player_name;
+    nama.textContent = (index+1) + ". " + pemain.player_name;
 
     const tanggal = document.createElement("p");
     tanggal.textContent = "Tanggal lahir: " + pemain.birth_date;
@@ -760,199 +654,140 @@ function renderManagerPlayers() {
     hapus.textContent = "HAPUS";
     hapus.onclick = () => deletePlayer(pemain.id);
 
-    actions.append(edit, hapus);
-    kartu.append(nama, tanggal, nomor, kategori, actions);
+    actions.append(edit,hapus);
+    kartu.append(nama,tanggal,nomor,kategori,actions);
     daftar.append(kartu);
   });
 }
 
-
-// EDIT PEMAIN
+/* EDIT PEMAIN */
 function editPlayer(pemain) {
   editingPlayerId = pemain.id;
 
-  document.getElementById("player-name").value =
-    pemain.player_name;
+  document.getElementById("player-name").value = pemain.player_name;
+  setBirthDate(pemain.birth_date);
+  document.getElementById("player-number").value = pemain.jersey_number;
 
-  document.getElementById("birth-date").value =
-    String(pemain.birth_date).slice(0, 10);
-
-  document.getElementById("player-number").value =
-    pemain.jersey_number;
-
-  document.getElementById("btnPemain").textContent =
-    "SIMPAN PERUBAHAN";
-
+  document.getElementById("btnPemain").textContent = "SIMPAN PERUBAHAN";
   document.getElementById("btnBatalEdit").hidden = false;
+  document.getElementById("manager-message").textContent = "Mode edit aktif. Silakan ubah data pemain.";
 
-  document.getElementById("manager-message").textContent =
-    "Mode edit aktif. Silakan ubah data pemain.";
-
-  document.getElementById("formPemain").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  document.getElementById("formPemain").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-
-// BATAL EDIT
+/* BATAL EDIT */
 function cancelEdit() {
   editingPlayerId = null;
-
   document.getElementById("formPemain").reset();
-
-  document.getElementById("btnPemain").textContent =
-    "TAMBAH PEMAIN";
-
+  document.getElementById("btnPemain").textContent = "TAMBAH PEMAIN";
   document.getElementById("btnBatalEdit").hidden = true;
-
-  document.getElementById("manager-message").textContent =
-    "Mode edit dibatalkan.";
+  document.getElementById("manager-message").textContent = "Mode edit dibatalkan.";
 }
 
-
-// HAPUS PEMAIN
+/* HAPUS PEMAIN */
 async function deletePlayer(id) {
-  const pemain = managerPlayers.find(
-    p => String(p.id) === String(id)
-  );
-
+  const pemain = managerPlayers.find(p => String(p.id) === String(id));
   if (!pemain) return;
 
-  if (!confirm(
-    "Yakin ingin menghapus pemain " +
-    pemain.player_name + "?"
-  )) return;
+  if (!confirm("Yakin ingin menghapus pemain " + pemain.player_name + "?")) return;
 
   const pesan = document.getElementById("manager-message");
-
   pesan.textContent = "Menghapus data pemain...";
 
   try {
-    const { error } = await supabaseClient.rpc(
-      "delete_manager_player",
-      {
-        p_token: managerToken,
-        p_player_id: id
-      }
-    );
+    const {error} = await supabaseClient.rpc("delete_manager_player",{
+      p_token:managerToken,
+      p_player_id:id
+    });
 
     if (error) {
       pesan.textContent = "Gagal menghapus: " + error.message;
       return;
     }
 
-    if (String(editingPlayerId) === String(id)) {
-      cancelEdit();
-    }
+    if (String(editingPlayerId) === String(id)) cancelEdit();
 
     pesan.textContent = "Pemain berhasil dihapus.";
-
     await loadManagerPlayers();
-
-  } catch (err) {
+  } catch(err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
+/* TAMBAH ATAU EDIT PEMAIN */
+document.getElementById("formPemain").addEventListener("submit",async function(e) {
+  e.preventDefault();
 
-// TAMBAH ATAU EDIT PEMAIN
-document.getElementById("formPemain").addEventListener(
-  "submit",
-  async function(e) {
-    e.preventDefault();
-
-    if (!currentManagerTeam || !managerToken) {
-      document.getElementById("manager-message").textContent =
-        "Link manager belum aktif atau belum diperiksa.";
-      return;
-    }
-
-    const tombol = document.getElementById("btnPemain");
-    const pesan = document.getElementById("manager-message");
-
-    const nama = document.getElementById("player-name").value.trim();
-    const hasilTanggal = getBirthDate();
-    const nomor = Number(
-      document.getElementById("player-number").value
-    );
-
-    if (!nama) {
-      pesan.textContent = "Nama pemain wajib diisi.";
-      return;
-    }
-
-    if (!hasilTanggal.valid) {
-      pesan.textContent = hasilTanggal.message;
-      return;
-    }
-
-    if (!Number.isInteger(nomor) || nomor < 1 || nomor > 99) {
-      pesan.textContent = "Nomor punggung harus antara 1 sampai 99.";
-      return;
-    }
-
-    const modeEdit = editingPlayerId !== null;
-
-    tombol.disabled = true;
-    pesan.textContent = modeEdit
-      ? "Menyimpan perubahan pemain..."
-      : "Menyimpan data pemain...";
-
-    try {
-      let hasil;
-
-      if (modeEdit) {
-        hasil = await supabaseClient.rpc(
-          "update_manager_player",
-          {
-            p_token: managerToken,
-            p_player_id: editingPlayerId,
-            p_player_name: nama,
-            p_birth_date: hasilTanggal.value,
-            p_jersey_number: nomor
-          }
-        );
-      } else {
-        hasil = await supabaseClient.rpc(
-          "add_manager_player",
-          {
-            p_token: managerToken,
-            p_player_name: nama,
-            p_birth_date: hasilTanggal.value,
-            p_jersey_number: nomor
-          }
-        );
-      }
-
-      if (hasil.error) {
-        pesan.textContent = "Gagal menyimpan: " + hasil.error.message;
-        return;
-      }
-
-      editingPlayerId = null;
-
-      document.getElementById("formPemain").reset();
-      document.getElementById("btnPemain").textContent =
-        "TAMBAH PEMAIN";
-      document.getElementById("btnBatalEdit").hidden = true;
-
-      pesan.textContent = modeEdit
-        ? "Data pemain berhasil diperbarui."
-        : "Pemain berhasil ditambahkan.";
-
-      await loadManagerPlayers();
-
-    } catch (err) {
-      pesan.textContent = "Terjadi kesalahan: " + err.message;
-    } finally {
-      tombol.disabled = false;
-    }
+  if (!currentManagerTeam || !managerToken) {
+    document.getElementById("manager-message").textContent = "Link manager belum aktif atau belum diperiksa.";
+    return;
   }
-);
 
+  const tombol = document.getElementById("btnPemain");
+  const pesan = document.getElementById("manager-message");
+  const nama = document.getElementById("player-name").value.trim();
+  const hasilTanggal = getBirthDate();
+  const nomor = Number(document.getElementById("player-number").value);
 
-// LUPA PASSWORD
+  if (!nama) {
+    pesan.textContent = "Nama pemain wajib diisi.";
+    return;
+  }
+
+  if (!hasilTanggal.valid) {
+    pesan.textContent = hasilTanggal.message;
+    return;
+  }
+
+  if (!Number.isInteger(nomor) || nomor < 1 || nomor > 99) {
+    pesan.textContent = "Nomor punggung harus antara 1 sampai 99.";
+    return;
+  }
+
+  const modeEdit = editingPlayerId !== null;
+  tombol.disabled = true;
+  pesan.textContent = modeEdit ? "Menyimpan perubahan pemain..." : "Menyimpan data pemain...";
+
+  try {
+    let hasil;
+
+    if (modeEdit) {
+      hasil = await supabaseClient.rpc("update_manager_player",{
+        p_token:managerToken,
+        p_player_id:editingPlayerId,
+        p_player_name:nama,
+        p_birth_date:hasilTanggal.value,
+        p_jersey_number:nomor
+      });
+    } else {
+      hasil = await supabaseClient.rpc("add_manager_player",{
+        p_token:managerToken,
+        p_player_name:nama,
+        p_birth_date:hasilTanggal.value,
+        p_jersey_number:nomor
+      });
+    }
+
+    if (hasil.error) {
+      pesan.textContent = "Gagal menyimpan: " + hasil.error.message;
+      return;
+    }
+
+    editingPlayerId = null;
+    document.getElementById("formPemain").reset();
+    document.getElementById("btnPemain").textContent = "TAMBAH PEMAIN";
+    document.getElementById("btnBatalEdit").hidden = true;
+
+    pesan.textContent = modeEdit ? "Data pemain berhasil diperbarui." : "Pemain berhasil ditambahkan.";
+    await loadManagerPlayers();
+  } catch(err) {
+    pesan.textContent = "Terjadi kesalahan: " + err.message;
+  } finally {
+    tombol.disabled = false;
+  }
+});
+
+/* LUPA PASSWORD */
 async function forgotPassword() {
   const email = document.getElementById("admin-email").value.trim();
   const message = document.getElementById("login-message");
@@ -965,8 +800,8 @@ async function forgotPassword() {
   message.textContent = "Mengirim email pemulihan...";
 
   try {
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-      redirectTo: "https://erfaid168-alt.github.io/binatama-tournament-system/"
+    const {error} = await supabaseClient.auth.resetPasswordForEmail(email,{
+      redirectTo:"https://erfaid168-alt.github.io/binatama-tournament-system/"
     });
 
     if (error) {
@@ -974,16 +809,13 @@ async function forgotPassword() {
       return;
     }
 
-    message.textContent =
-      "Email pemulihan berhasil dikirim. Periksa Gmail.";
-
-  } catch (err) {
+    message.textContent = "Email pemulihan berhasil dikirim. Periksa Gmail.";
+  } catch(err) {
     message.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
-
-// DETEKSI RESET PASSWORD
+/* DETEKSI RESET PASSWORD */
 supabaseClient.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
     document.getElementById("reset-password").hidden = false;
@@ -992,8 +824,7 @@ supabaseClient.auth.onAuthStateChange((event) => {
   }
 });
 
-
-// SIMPAN PASSWORD BARU
+/* SIMPAN PASSWORD BARU */
 async function saveNewPassword() {
   const password = document.getElementById("new-password").value;
   const message = document.getElementById("reset-message");
@@ -1006,10 +837,7 @@ async function saveNewPassword() {
   message.textContent = "Menyimpan password...";
 
   try {
-    const { error } = await supabaseClient.auth.updateUser({
-      password
-    });
-
+    const {error} = await supabaseClient.auth.updateUser({password});
     if (error) {
       message.textContent = "Gagal: " + error.message;
       return;
@@ -1017,18 +845,15 @@ async function saveNewPassword() {
 
     message.textContent = "Password berhasil diperbarui!";
     document.getElementById("new-password").value = "";
-
-  } catch (err) {
+  } catch(err) {
     message.textContent = "Terjadi kesalahan: " + err.message;
   }
 }
 
-
-// LOGOUT ADMIN
+/* LOGOUT ADMIN */
 async function logoutAdmin() {
   try {
-    const { error } = await supabaseClient.auth.signOut();
-
+    const {error} = await supabaseClient.auth.signOut();
     if (error) {
       alert("Gagal keluar: " + error.message);
       return;
@@ -1036,22 +861,18 @@ async function logoutAdmin() {
 
     document.getElementById("dashboard-admin").hidden = true;
     document.getElementById("login-admin").hidden = false;
-    document.getElementById("login-message").textContent =
-      "Anda sudah keluar.";
-
-  } catch (err) {
+    document.getElementById("login-message").textContent = "Anda sudah keluar.";
+  } catch(err) {
     alert("Terjadi kesalahan: " + err.message);
   }
 }
 
-
-// MULAI HALAMAN
+/* MULAI HALAMAN */
 if (managerToken) {
   loadManagerPage();
 } else {
   checkAdminSession();
 }
-
 </script>
 </body>
 </html>
