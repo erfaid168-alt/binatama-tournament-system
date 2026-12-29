@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,7 +21,11 @@ header p{color:#cbd5e1}
 .card{text-align:center}
 .card h3{color:#facc15}
 .info{line-height:1.7}
-input,select{display:block;width:100%;padding:13px;margin:8px 0 15px;border-radius:7px;border:1px solid #64748b;font-size:16px}
+input,select{
+display:block;width:100%;padding:13px;margin:8px 0 15px;
+border-radius:7px;border:1px solid #64748b;font-size:16px;
+background:white;color:#111827;min-width:0
+}
 label{display:block;margin-top:10px}
 .btn{display:inline-block;margin:8px 5px 8px 0;padding:14px 20px;border:0;border-radius:8px;background:#eab308;color:#111827;font-weight:bold;cursor:pointer;text-decoration:none}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -32,9 +37,13 @@ label{display:block;margin-top:10px}
 .status{color:#facc15;font-weight:bold}
 footer{padding:25px;text-align:center;color:#94a3b8;background:#101a2d}
 [hidden]{display:none!important}
+.date-grid{display:grid;grid-template-columns:1fr 1.5fr 1.3fr;gap:8px}
+.date-grid select{margin-bottom:10px}
 @media(max-width:480px){
- .hero h2{font-size:27px}
- .cards{grid-template-columns:repeat(2,1fr)}
+.hero h2{font-size:27px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.container{padding:20px 14px}
+.info{padding:16px}
 }
 </style>
 </head>
@@ -121,7 +130,6 @@ footer{padding:25px;text-align:center;color:#94a3b8;background:#101a2d}
 <input id="whatsapp" type="tel" placeholder="08xxxxxxxxxx" required>
 
 <button type="submit" class="btn" id="btnDaftar">DAFTARKAN TIM</button>
-
 <p id="pesanTim" class="message"></p>
 </form>
 </div>
@@ -134,21 +142,17 @@ BINATAMA TOURNAMENT SYSTEM<br>
 
 <section class="container" id="login-admin">
 <h2>LOGIN ADMIN BINATAMA</h2>
-
 <div class="info">
 <input type="email" id="admin-email" placeholder="Email admin">
 <input type="password" id="admin-password" placeholder="Password admin">
-
 <button onclick="loginAdmin()" class="btn" id="btnLogin">MASUK</button>
 <button onclick="forgotPassword()" class="btn">LUPA PASSWORD</button>
-
 <p id="login-message" class="message"></p>
 </div>
 </section>
 
 <section class="container" id="reset-password" hidden>
 <h2>BUAT PASSWORD BARU</h2>
-
 <div class="info">
 <input type="password" id="new-password" placeholder="Password baru minimal 8 karakter">
 <button onclick="saveNewPassword()" class="btn">SIMPAN PASSWORD</button>
@@ -158,14 +162,11 @@ BINATAMA TOURNAMENT SYSTEM<br>
 
 <section class="container" id="dashboard-admin" hidden>
 <h2>DASHBOARD ADMIN BINATAMA</h2>
-
 <div class="info">
 <h3>Selamat Datang, Admin!</h3>
 <p>Binatama Bupati Cup 2027</p>
-
 <button onclick="loadTeams()" class="btn btn-blue">MUAT ULANG DATA</button>
 <button onclick="logoutAdmin()" class="btn btn-danger">KELUAR</button>
-
 <p id="dashboard-message" class="message"></p>
 <div id="daftarTim"></div>
 </div>
@@ -185,20 +186,50 @@ BINATAMA TOURNAMENT SYSTEM<br>
 <h3>DAFTAR PEMAIN</h3>
 
 <form id="formPemain">
+
 <label>Nama Pemain</label>
 <input id="player-name" type="text" placeholder="Nama lengkap pemain" required>
 
 <label>Tanggal Lahir</label>
-<input id="player-birth" type="date" required>
+
+<div class="date-grid">
+
+<select id="birth-day" required>
+<option value="">Tanggal</option>
+</select>
+
+<select id="birth-month" required>
+<option value="">Bulan</option>
+<option value="01">Januari</option>
+<option value="02">Februari</option>
+<option value="03">Maret</option>
+<option value="04">April</option>
+<option value="05">Mei</option>
+<option value="06">Juni</option>
+<option value="07">Juli</option>
+<option value="08">Agustus</option>
+<option value="09">September</option>
+<option value="10">Oktober</option>
+<option value="11">November</option>
+<option value="12">Desember</option>
+</select>
+
+<select id="birth-year" required>
+<option value="">Tahun</option>
+</select>
+
+</div>
 
 <label>Nomor Punggung</label>
 <input id="player-number" type="number" min="1" max="99" placeholder="Nomor punggung" required>
 
 <button type="submit" class="btn" id="btnPemain">TAMBAH PEMAIN</button>
+
 </form>
 
 <p id="manager-message" class="message"></p>
 <div id="manager-players"></div>
+
 </div>
 </section>
 
@@ -223,6 +254,64 @@ const supabaseClient = window.supabase.createClient(
 
 const managerToken = new URLSearchParams(location.search).get("manager");
 let currentManagerTeam = null;
+
+
+// PILIHAN TANGGAL LAHIR
+const daySelect = document.getElementById("birth-day");
+const monthSelect = document.getElementById("birth-month");
+const yearSelect = document.getElementById("birth-year");
+
+// Tanggal 1 sampai 31
+for (let i = 1; i <= 31; i++) {
+  daySelect.add(new Option(i, String(i).padStart(2, "0")));
+}
+
+// Tahun kelahiran 2010 sampai 2020
+for (let i = 2020; i >= 2010; i--) {
+  yearSelect.add(new Option(i, String(i)));
+}
+
+
+// VALIDASI TANGGAL LAHIR
+function getBirthDate() {
+  const day = daySelect.value;
+  const month = monthSelect.value;
+  const year = yearSelect.value;
+
+  if (!day || !month || !year) {
+    return {
+      valid: false,
+      message: "Lengkapi tanggal, bulan, dan tahun lahir."
+    };
+  }
+
+  const d = Number(day);
+  const m = Number(month);
+  const y = Number(year);
+
+  const tanggal = new Date(y, m - 1, d);
+
+  if (
+    tanggal.getFullYear() !== y ||
+    tanggal.getMonth() !== m - 1 ||
+    tanggal.getDate() !== d
+  ) {
+    return {
+      valid: false,
+      message: "Tanggal lahir tidak valid. Silakan periksa kembali."
+    };
+  }
+
+  const hasil =
+    y + "-" +
+    String(m).padStart(2, "0") + "-" +
+    String(d).padStart(2, "0");
+
+  return {
+    valid: true,
+    value: hasil
+  };
+}
 
 
 // TAMPILKAN HALAMAN MANAGER
@@ -277,7 +366,6 @@ document.getElementById("formTim").addEventListener("submit", async function(e) 
 
   } catch (err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
-
   } finally {
     tombol.disabled = false;
   }
@@ -301,8 +389,8 @@ async function loginAdmin() {
 
   try {
     const { error: loginError } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
+      email,
+      password
     });
 
     if (loginError) {
@@ -325,7 +413,6 @@ async function loginAdmin() {
     }
 
     message.textContent = "Login berhasil.";
-
     document.getElementById("login-admin").hidden = true;
     document.getElementById("dashboard-admin").hidden = false;
 
@@ -333,7 +420,6 @@ async function loginAdmin() {
 
   } catch (err) {
     message.textContent = "Terjadi kesalahan: " + err.message;
-
   } finally {
     tombol.disabled = false;
   }
@@ -357,7 +443,6 @@ async function checkAdminSession() {
     } else {
       await supabaseClient.auth.signOut();
     }
-
   } catch (err) {
     console.error("Pemeriksaan sesi gagal:", err);
   }
@@ -424,13 +509,11 @@ async function loadTeams() {
         tolak.onclick = () => updateStatus(tim.id, "Ditolak");
 
         kartu.append(verifikasi, tolak);
-
       } else {
         const linkButton = document.createElement("button");
         linkButton.className = "btn btn-blue";
         linkButton.textContent = "BUAT / LIHAT LINK MANAGER";
         linkButton.onclick = () => createManagerLink(tim.id, kartu);
-
         kartu.append(linkButton);
       }
 
@@ -503,7 +586,6 @@ async function createManagerLink(teamId, kartu) {
           return;
         }
       }
-
     } else {
       const { data, error } = await supabaseClient
         .from("manager_links")
@@ -668,17 +750,31 @@ async function loadManagerPlayers() {
 document.getElementById("formPemain").addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  if (!currentManagerTeam || !managerToken) return;
+  if (!currentManagerTeam || !managerToken) {
+    document.getElementById("manager-message").textContent =
+      "Link manager belum aktif atau belum berhasil diperiksa.";
+    return;
+  }
 
   const tombol = document.getElementById("btnPemain");
   const pesan = document.getElementById("manager-message");
 
   const nama = document.getElementById("player-name").value.trim();
-  const tanggal = document.getElementById("player-birth").value;
+  const hasilTanggal = getBirthDate();
   const nomor = Number(document.getElementById("player-number").value);
 
-  if (!nama || !tanggal || !Number.isInteger(nomor) || nomor < 1 || nomor > 99) {
-    pesan.textContent = "Periksa nama, tanggal lahir, dan nomor punggung.";
+  if (!nama) {
+    pesan.textContent = "Nama pemain wajib diisi.";
+    return;
+  }
+
+  if (!hasilTanggal.valid) {
+    pesan.textContent = hasilTanggal.message;
+    return;
+  }
+
+  if (!Number.isInteger(nomor) || nomor < 1 || nomor > 99) {
+    pesan.textContent = "Nomor punggung harus antara 1 sampai 99.";
     return;
   }
 
@@ -689,7 +785,7 @@ document.getElementById("formPemain").addEventListener("submit", async function(
     const { error } = await supabaseClient.rpc("add_manager_player", {
       p_token: managerToken,
       p_player_name: nama,
-      p_birth_date: tanggal,
+      p_birth_date: hasilTanggal.value,
       p_jersey_number: nomor
     });
 
@@ -699,13 +795,12 @@ document.getElementById("formPemain").addEventListener("submit", async function(
     }
 
     document.getElementById("formPemain").reset();
-    pesan.textContent = "Pemain berhasil ditambahkan.";
 
+    pesan.textContent = "Pemain berhasil ditambahkan.";
     await loadManagerPlayers();
 
   } catch (err) {
     pesan.textContent = "Terjadi kesalahan: " + err.message;
-
   } finally {
     tombol.disabled = false;
   }
@@ -766,7 +861,7 @@ async function saveNewPassword() {
 
   try {
     const { error } = await supabaseClient.auth.updateUser({
-      password: password
+      password
     });
 
     if (error) {
