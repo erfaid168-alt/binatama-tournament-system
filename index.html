@@ -533,49 +533,70 @@ async function loadManagerPlayers(){
 }
 
 /* MANAGER: UPLOAD DOKUMEN */
-async function uploadPlayerDocument(playerId,documentType,input,button){
-  const file=input.files?.[0];
-  const pesan=document.getElementById("manager-message");
-  if(!file){pesan.textContent="Pilih file dokumen terlebih dahulu.";return;}
-  if(file.size>5*1024*1024){pesan.textContent="Ukuran file maksimal 5 MB.";input.value="";return;}
 
-  const form=new FormData();
-  form.append("token",managerToken);
-  form.append("player_id",String(playerId));
-  form.append("document_type",documentType);
-  form.append("file",file);
+async function uploadPlayerDocument(playerId, documentType, input, button) {
+  const file = input.files?.[0];
+  const pesan = document.getElementById("manager-message");
 
-  button.disabled=true;
-  button.textContent="MENGUNGGAH...";
-  pesan.textContent="Sedang mengunggah dokumen...";
-  try{
-    const {data,error}=await supabaseClient.functions.invoke("upload-dokumen-pemain",{body:form});
-    if(error)throw error;
-    if(!data||!data.success)throw new Error(data?.error||"Upload gagal.");
-    pesan.textContent=data.message||"Dokumen berhasil diunggah.";
-    input.value="";
-    await loadManagerPlayers();
-  
-}catch(err){
-  let detail = err?.message || String(err);
+  if (!file) {
+    pesan.textContent = "Pilih file dokumen terlebih dahulu.";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    pesan.textContent = "Ukuran file maksimal 5 MB.";
+    input.value = "";
+    return;
+  }
+
+  const form = new FormData();
+  form.append("token", managerToken);
+  form.append("player_id", String(playerId));
+  form.append("document_type", documentType);
+  form.append("file", file);
+
+  button.disabled = true;
+  button.textContent = "MENGUNGGAH...";
+  pesan.textContent = "Sedang mengunggah dokumen...";
 
   try {
-    if (err?.context && typeof err.context.clone === "function") {
-      const response = err.context.clone();
-      const body = await response.json();
+    const { data, error } =
+      await supabaseClient.functions.invoke(
+        "upload-dokumen-pemain",
+        { body: form }
+      );
 
-      if (body?.error) {
-        detail = body.error;
-      } else if (body?.message) {
-        detail = body.message;
-      }
+    if (error) throw error;
+
+    if (!data || !data.success) {
+      throw new Error(data?.error || "Upload gagal.");
     }
-  } catch (_) {}
 
-  pesan.textContent = "Gagal mengunggah: " + detail;
+    pesan.textContent =
+      data.message || "Dokumen berhasil diunggah.";
+
+    input.value = "";
+    await loadManagerPlayers();
+
+  } catch (err) {
+    let detail = err?.message || String(err);
+
+    try {
+      if (err?.context?.clone) {
+        const response = err.context.clone();
+        const body = await response.json();
+        detail = body?.error || body?.message || detail;
+      }
+    } catch (_) {}
+
+    pesan.textContent = "Gagal mengunggah: " + detail;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "UNGGAH DOKUMEN";
+  }
 }
 
-  }finally{
     button.disabled=false;
     button.textContent="UNGGAH DOKUMEN";
   }
