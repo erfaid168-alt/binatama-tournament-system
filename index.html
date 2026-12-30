@@ -42,6 +42,14 @@ footer{padding:25px;text-align:center;color:#94a3b8;background:#101a2d}
 .document-status{font-size:13px;color:#cbd5e1}
 .document-box input{font-size:14px}
 .admin-player{background:#172033;border:1px solid #475569;border-radius:9px;padding:12px;margin:10px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat-card{background:#0f172a;border:1px solid #475569;border-radius:10px;padding:14px;text-align:center}
+.stat-card span{display:block;color:#cbd5e1;font-size:13px;line-height:1.4}
+.stat-card strong{display:block;color:#facc15;font-size:28px;margin-top:7px}
+.category-stat{background:#0f172a;border:1px solid #475569;border-radius:9px;padding:12px;margin:9px 0}
+.category-stat strong{color:#facc15}
+.category-track{height:9px;background:#334155;border-radius:20px;overflow:hidden;margin-top:8px}
+.category-fill{height:100%;background:#eab308;border-radius:20px}
 hr{border:0;border-top:1px solid #475569;margin:20px 0}
 @media(max-width:480px){
 .hero h2{font-size:27px}
@@ -107,6 +115,14 @@ hr{border:0;border-top:1px solid #475569;margin:20px 0}
 <h3>Selamat Datang, Admin!</h3><p>Binatama Bupati Cup 2027</p>
 <button type="button" onclick="loadTeams()" class="btn btn-blue">MUAT ULANG DATA</button>
 <button type="button" onclick="logoutAdmin()" class="btn btn-danger">KELUAR</button>
+<div id="dashboard-stats" class="stats-grid" aria-live="polite">
+  <div class="stat-card"><span>Total Tim</span><strong id="stat-total">0</strong></div>
+  <div class="stat-card"><span>Menunggu Verifikasi</span><strong id="stat-pending">0</strong></div>
+  <div class="stat-card"><span>Terverifikasi</span><strong id="stat-approved">0</strong></div>
+  <div class="stat-card"><span>Ditolak</span><strong id="stat-rejected">0</strong></div>
+</div>
+<h3>STATISTIK PER KATEGORI</h3>
+<div id="category-stats"></div>
 <p id="dashboard-message" class="message"></p><div id="daftarTim"></div>
 </div></section>
 <section class="container" id="manager-page" hidden>
@@ -227,35 +243,92 @@ async function checkAdminSession(){
 
 /* DASHBOARD TIM */
 async function loadTeams(){
-  const daftar=document.getElementById("daftarTim"), pesan=document.getElementById("dashboard-message");
-  daftar.replaceChildren(); pesan.textContent="Memuat data pendaftaran...";
+  const daftar=document.getElementById("daftarTim");
+  const pesan=document.getElementById("dashboard-message");
+  daftar.replaceChildren();
+  pesan.textContent="Memuat data pendaftaran...";
   try{
-    const {data,error}=await supabaseClient.from("teams").select("id,created_at,team_name,category,manager_name,whatsapp,status").order("created_at",{ascending:false});
+    const {data,error}=await supabaseClient.from("teams")
+      .select("id,created_at,team_name,category,manager_name,whatsapp,status")
+      .order("created_at",{ascending:false});
     if(error){pesan.textContent="Gagal mengambil data: "+error.message;return;}
-    pesan.textContent="Jumlah tim terdaftar: "+data.length;
-    if(!data.length){daftar.textContent="Belum ada tim yang mendaftar.";return;}
-    for(const tim of data){
-      const kartu=document.createElement("div"); kartu.className="team-item";
-      const judul=document.createElement("h3"); judul.textContent=tim.team_name||"Tanpa nama";
-      const kategori=document.createElement("p"); kategori.textContent="Kategori: "+(tim.category||"-");
-      const manager=document.createElement("p"); manager.textContent="Manager: "+(tim.manager_name||"-");
-      const wa=document.createElement("p"); wa.textContent="WhatsApp: "+(tim.whatsapp||"-");
-      const status=document.createElement("p"); status.className="status"; status.textContent="Status: "+(tim.status||"-");
+    const teams=data||[];
+
+    const total=teams.length;
+    const pending=teams.filter(t=>t.status==="Menunggu Verifikasi").length;
+    const approved=teams.filter(t=>t.status==="Terverifikasi").length;
+    const rejected=teams.filter(t=>t.status==="Ditolak").length;
+    document.getElementById("stat-total").textContent=total;
+    document.getElementById("stat-pending").textContent=pending;
+    document.getElementById("stat-approved").textContent=approved;
+    document.getElementById("stat-rejected").textContent=rejected;
+
+    const categoryArea=document.getElementById("category-stats");
+    categoryArea.replaceChildren();
+    ["KU 9","KU 10","KU 11","KU 12"].forEach(category=>{
+      const categoryTeams=teams.filter(t=>t.category===category);
+      const verified=categoryTeams.filter(t=>t.status==="Terverifikasi").length;
+      const card=document.createElement("div");
+      card.className="category-stat";
+      const heading=document.createElement("strong");
+      heading.textContent=category;
+      const detail=document.createElement("p");
+      detail.textContent=categoryTeams.length+" / 16 tim terdaftar • "+verified+" terverifikasi • "+Math.max(0,16-categoryTeams.length)+" slot tersisa";
+      const track=document.createElement("div");
+      track.className="category-track";
+      const fill=document.createElement("div");
+      fill.className="category-fill";
+      fill.style.width=Math.min(100,(categoryTeams.length/16)*100)+"%";
+      track.append(fill);
+      card.append(heading,detail,track);
+      categoryArea.append(card);
+    });
+
+    pesan.textContent="Jumlah tim terdaftar: "+total;
+    if(!teams.length){daftar.textContent="Belum ada tim yang mendaftar.";return;}
+
+    for(const tim of teams){
+      const kartu=document.createElement("div");
+      kartu.className="team-item";
+      const judul=document.createElement("h3");
+      judul.textContent=tim.team_name||"Tanpa nama";
+      const kategori=document.createElement("p");
+      kategori.textContent="Kategori: "+(tim.category||"-");
+      const manager=document.createElement("p");
+      manager.textContent="Manager: "+(tim.manager_name||"-");
+      const wa=document.createElement("p");
+      wa.textContent="WhatsApp: "+(tim.whatsapp||"-");
+      const status=document.createElement("p");
+      status.className="status";
+      status.textContent="Status: "+(tim.status||"-");
       kartu.append(judul,kategori,manager,wa,status);
+
       if(tim.status!=="Terverifikasi"){
-        const verifikasi=document.createElement("button"); verifikasi.className="btn"; verifikasi.textContent="VERIFIKASI";
+        const verifikasi=document.createElement("button");
+        verifikasi.className="btn";
+        verifikasi.textContent="VERIFIKASI";
         verifikasi.onclick=()=>updateStatus(tim.id,"Terverifikasi");
-        const tolak=document.createElement("button"); tolak.className="btn btn-danger"; tolak.textContent="TOLAK";
-        tolak.onclick=()=>updateStatus(tim.id,"Ditolak"); kartu.append(verifikasi,tolak);
+        const tolak=document.createElement("button");
+        tolak.className="btn btn-danger";
+        tolak.textContent="TOLAK";
+        tolak.onclick=()=>updateStatus(tim.id,"Ditolak");
+        kartu.append(verifikasi,tolak);
       }else{
-        const linkButton=document.createElement("button"); linkButton.className="btn btn-blue"; linkButton.textContent="BUAT / LIHAT LINK MANAGER";
+        const linkButton=document.createElement("button");
+        linkButton.className="btn btn-blue";
+        linkButton.textContent="BUAT / LIHAT LINK MANAGER";
         linkButton.onclick=()=>createManagerLink(tim.id,kartu);
-        const pemainButton=document.createElement("button"); pemainButton.className="btn btn-green"; pemainButton.textContent="LIHAT PEMAIN & DOKUMEN";
-        pemainButton.onclick=()=>loadAdminPlayers(tim.id,kartu); kartu.append(linkButton,pemainButton);
+        const pemainButton=document.createElement("button");
+        pemainButton.className="btn btn-green";
+        pemainButton.textContent="LIHAT PEMAIN & DOKUMEN";
+        pemainButton.onclick=()=>loadAdminPlayers(tim.id,kartu);
+        kartu.append(linkButton,pemainButton);
       }
       daftar.append(kartu);
     }
-  }catch(err){pesan.textContent="Terjadi kesalahan: "+err.message;}
+  }catch(err){
+    pesan.textContent="Terjadi kesalahan: "+err.message;
+  }
 }
 async function updateStatus(id,statusBaru){
   if(!confirm("Ubah status menjadi "+statusBaru+"?"))return;
