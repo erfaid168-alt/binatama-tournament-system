@@ -123,6 +123,22 @@ hr{border:0;border-top:1px solid #475569;margin:20px 0}
 </div>
 <h3>STATISTIK PER KATEGORI</h3>
 <div id="category-stats"></div>
+<h3>CARI & FILTER TIM</h3>
+<input type="search" id="search-team" class="search-box" placeholder="Cari nama tim atau manager..." oninput="renderAdminTeamList()">
+<div class="date-selects" style="grid-template-columns:1fr 1fr">
+<select id="filter-category" onchange="renderAdminTeamList()">
+<option value="">Semua Kategori</option>
+<option value="KU 9">KU 9</option><option value="KU 10">KU 10</option><option value="KU 11">KU 11</option><option value="KU 12">KU 12</option>
+</select>
+<select id="filter-status" onchange="renderAdminTeamList()">
+<option value="">Semua Status</option>
+<option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+<option value="Terverifikasi">Terverifikasi</option>
+<option value="Ditolak">Ditolak</option>
+</select>
+</div>
+<p id="team-filter-count" class="message"></p>
+<button type="button" class="btn" onclick="resetTeamFilters()">RESET FILTER</button>
 <p id="dashboard-message" class="message"></p><div id="daftarTim"></div>
 </div></section>
 <section class="container" id="manager-page" hidden>
@@ -162,6 +178,7 @@ const managerToken = new URLSearchParams(location.search).get("manager");
 let currentManagerTeam = null;
 let managerPlayers = [];
 let editingPlayerId = null;
+let adminTeams = [];
 
 const birthDay = document.getElementById("birth-day");
 const birthMonth = document.getElementById("birth-month");
@@ -285,51 +302,76 @@ async function loadTeams(){
     });
 
     pesan.textContent="Jumlah tim terdaftar: "+total;
-    if(!teams.length){daftar.textContent="Belum ada tim yang mendaftar.";return;}
-
-    for(const tim of teams){
-      const kartu=document.createElement("div");
-      kartu.className="team-item";
-      const judul=document.createElement("h3");
-      judul.textContent=tim.team_name||"Tanpa nama";
-      const kategori=document.createElement("p");
-      kategori.textContent="Kategori: "+(tim.category||"-");
-      const manager=document.createElement("p");
-      manager.textContent="Manager: "+(tim.manager_name||"-");
-      const wa=document.createElement("p");
-      wa.textContent="WhatsApp: "+(tim.whatsapp||"-");
-      const status=document.createElement("p");
-      status.className="status";
-      status.textContent="Status: "+(tim.status||"-");
-      kartu.append(judul,kategori,manager,wa,status);
-
-      if(tim.status!=="Terverifikasi"){
-        const verifikasi=document.createElement("button");
-        verifikasi.className="btn";
-        verifikasi.textContent="VERIFIKASI";
-        verifikasi.onclick=()=>updateStatus(tim.id,"Terverifikasi");
-        const tolak=document.createElement("button");
-        tolak.className="btn btn-danger";
-        tolak.textContent="TOLAK";
-        tolak.onclick=()=>updateStatus(tim.id,"Ditolak");
-        kartu.append(verifikasi,tolak);
-      }else{
-        const linkButton=document.createElement("button");
-        linkButton.className="btn btn-blue";
-        linkButton.textContent="BUAT / LIHAT LINK MANAGER";
-        linkButton.onclick=()=>createManagerLink(tim.id,kartu);
-        const pemainButton=document.createElement("button");
-        pemainButton.className="btn btn-green";
-        pemainButton.textContent="LIHAT PEMAIN & DOKUMEN";
-        pemainButton.onclick=()=>loadAdminPlayers(tim.id,kartu);
-        kartu.append(linkButton,pemainButton);
-      }
-      daftar.append(kartu);
-    }
+    adminTeams=teams;
+    renderAdminTeamList();
   }catch(err){
     pesan.textContent="Terjadi kesalahan: "+err.message;
   }
 }
+
+function resetTeamFilters(){
+  document.getElementById("search-team").value="";
+  document.getElementById("filter-category").value="";
+  document.getElementById("filter-status").value="";
+  renderAdminTeamList();
+}
+function renderAdminTeamList(){
+  const daftar=document.getElementById("daftarTim");
+  const keyword=document.getElementById("search-team").value.trim().toLowerCase();
+  const category=document.getElementById("filter-category").value;
+  const statusFilter=document.getElementById("filter-status").value;
+  const hasil=adminTeams.filter(tim=>{
+    const cocokKeyword=(tim.team_name||"").toLowerCase().includes(keyword)||
+      (tim.manager_name||"").toLowerCase().includes(keyword);
+    return cocokKeyword&&(!category||tim.category===category)&&(!statusFilter||tim.status===statusFilter);
+  });
+  document.getElementById("team-filter-count").textContent=
+    "Menampilkan "+hasil.length+" dari "+adminTeams.length+" tim.";
+  daftar.replaceChildren();
+  if(!adminTeams.length){daftar.textContent="Belum ada tim yang mendaftar.";return;}
+  if(!hasil.length){daftar.textContent="Tim tidak ditemukan. Coba ubah kata pencarian atau filter.";return;}
+
+  for(const tim of hasil){
+    const kartu=document.createElement("div");
+    kartu.className="team-item";
+    const judul=document.createElement("h3");
+    judul.textContent=tim.team_name||"Tanpa nama";
+    const kategori=document.createElement("p");
+    kategori.textContent="Kategori: "+(tim.category||"-");
+    const manager=document.createElement("p");
+    manager.textContent="Manager: "+(tim.manager_name||"-");
+    const wa=document.createElement("p");
+    wa.textContent="WhatsApp: "+(tim.whatsapp||"-");
+    const status=document.createElement("p");
+    status.className="status";
+    status.textContent="Status: "+(tim.status||"-");
+    kartu.append(judul,kategori,manager,wa,status);
+
+    if(tim.status!=="Terverifikasi"){
+      const verifikasi=document.createElement("button");
+      verifikasi.className="btn";
+      verifikasi.textContent="VERIFIKASI";
+      verifikasi.onclick=()=>updateStatus(tim.id,"Terverifikasi");
+      const tolak=document.createElement("button");
+      tolak.className="btn btn-danger";
+      tolak.textContent="TOLAK";
+      tolak.onclick=()=>updateStatus(tim.id,"Ditolak");
+      kartu.append(verifikasi,tolak);
+    }else{
+      const linkButton=document.createElement("button");
+      linkButton.className="btn btn-blue";
+      linkButton.textContent="BUAT / LIHAT LINK MANAGER";
+      linkButton.onclick=()=>createManagerLink(tim.id,kartu);
+      const pemainButton=document.createElement("button");
+      pemainButton.className="btn btn-green";
+      pemainButton.textContent="LIHAT PEMAIN & DOKUMEN";
+      pemainButton.onclick=()=>loadAdminPlayers(tim.id,kartu);
+      kartu.append(linkButton,pemainButton);
+    }
+    daftar.append(kartu);
+  }
+}
+
 async function updateStatus(id,statusBaru){
   if(!confirm("Ubah status menjadi "+statusBaru+"?"))return;
   const pesan=document.getElementById("dashboard-message"); pesan.textContent="Memperbarui status...";
