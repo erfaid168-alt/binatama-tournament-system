@@ -51,6 +51,9 @@ footer{padding:25px;text-align:center;color:#94a3b8;background:#101a2d}
 .category-track{height:9px;background:#334155;border-radius:20px;overflow:hidden;margin-top:8px}
 .category-fill{height:100%;background:#eab308;border-radius:20px}
 hr{border:0;border-top:1px solid #475569;margin:20px 0}
+/* GAYA CETAK ID CARD */
+.idcard-print-hint{font-size:12px;color:#cbd5e1;margin-top:6px}
+
 @media(max-width:480px){
 .hero h2{font-size:27px}
 .cards{grid-template-columns:repeat(2,1fr)}
@@ -533,6 +536,61 @@ function addManagerDocumentBox(parent,pemain,label,type,path,accept){
   box.append(title,status,input,button);parent.append(box);
 }
 
+
+/* ID CARD PEMAIN BINATAMA */
+function idCardEscape(value){
+  return String(value ?? "-").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function idCardDate(value){
+  if(!value) return "-";
+  const d=new Date(String(value).slice(0,10)+"T00:00:00");
+  return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
+}
+async function showPlayerIdCard(pemain,button){
+  const pesan=document.getElementById("manager-message");
+  if(!pemain.player_photo_path){pesan.textContent="Unggah foto pemain terlebih dahulu sebelum membuat ID Card.";return;}
+  // Buka jendela langsung dari klik agar tidak diblokir browser seluler.
+  const win=window.open("about:blank","_blank");
+  if(!win){pesan.textContent="Pop-up diblokir. Izinkan pop-up untuk situs ini lalu tekan LIHAT ID CARD lagi.";return;}
+  button.disabled=true;button.textContent="MENYIAPKAN...";pesan.textContent="Menyiapkan ID Card pemain...";
+  try{
+    const {data,error}=await supabaseClient.functions.invoke("upload-dokumen-pemain",{
+      body:{action:"manager_id_card",token:managerToken,player_id:pemain.id}
+    });
+    if(error) throw error;
+    if(!data || !data.success || !data.url) throw new Error(data?.error || "Foto pemain tidak dapat diakses.");
+    const nama=idCardEscape(pemain.player_name);
+    const tim=idCardEscape(currentManagerTeam?.team_name);
+    const kategori=idCardEscape(currentManagerTeam?.category);
+    const tanggal=idCardEscape(idCardDate(pemain.birth_date));
+    const nomor=idCardEscape(pemain.jersey_number);
+    const foto=idCardEscape(data.url);
+    const fotoBupati=new URL("bupati-card.jpg",location.href).href;
+    win.document.open();
+    win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ID Card - ${nama}</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,sans-serif;background:#e2e8f0;color:#fff}
+.toolbar{text-align:center;padding:12px}.toolbar button{border:0;border-radius:7px;background:#e11d2e;color:#fff;font-weight:bold;padding:12px 18px;margin:4px;font-size:14px}
+.card{width:5.4cm;height:8.6cm;margin:8px auto;background:radial-gradient(circle at 85% 38%,#173b63 0,#071a31 38%,#061326 75%);border:2px solid #f8fafc;border-radius:10px;overflow:hidden;position:relative;color:#fff}
+.top{height:1.48cm;background:linear-gradient(110deg,#a90f20 0 24%,#071a31 24% 100%);border-bottom:2px solid #e11d2e;display:flex;align-items:center;gap:6px;padding:5px}
+.top img{width:1.12cm;height:1.12cm;border-radius:5px;object-fit:cover;object-position:center;border:2px solid #fff;flex:0 0 auto}.brand{text-align:left;min-width:0}.brand b{display:block;color:#fff;font-size:9px;line-height:1.18;font-style:italic}.brand em{display:block;color:#fff;background:#d7192d;font-style:italic;font-weight:bold;font-size:8px;padding:2px 4px;margin-top:2px}.brand small{font-size:5.5px;letter-spacing:.7px;color:#dbeafe}
+.photo-row{height:2.85cm;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 7px 2px}
+.player-photo{display:block;width:2.35cm;height:2.55cm;object-fit:cover;border:2px solid #fff;border-radius:7px;background:#334155}
+.jersey{height:1.8cm;min-width:1.1cm;border:2px solid #ef233c;border-radius:7px;background:linear-gradient(#e11d2e,#8f1020);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px}.jersey small{font-size:5px;font-weight:bold;text-align:center}.jersey b{font-size:25px;line-height:1.1}
+.player-name{text-align:center;color:#071a31;background:#f8fafc;font-size:10px;font-weight:900;font-style:italic;margin:3px 7px 0;padding:5px 3px;overflow-wrap:anywhere;border-radius:3px}.team{text-align:center;font-size:7px;font-weight:bold;color:#fff;background:#d7192d;margin:3px 18px;padding:3px;border-radius:3px}
+.details{margin:6px 8px 4px;padding:6px 7px;background:rgba(2,15,31,.82);border:1px solid #94a3b8;border-radius:5px;font-size:7px;line-height:1.9}.details b{color:#fca5a5}.foot{text-align:center;font-size:6px;font-weight:bold;font-style:italic;letter-spacing:1px;color:#fff;background:#c9152a;padding:5px 2px;margin:4px 8px;border-radius:3px}
+@page{size:5.4cm 8.6cm;margin:0}@media print{html,body{width:5.4cm;height:8.6cm;background:#fff}.toolbar{display:none}.card{margin:0;border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="toolbar"><button onclick="window.print()">CETAK / SIMPAN PDF</button><button onclick="window.close()">TUTUP</button></div>
+<article class="card"><header class="top"><img src="${fotoBupati}" alt="Foto Bupati"><div class="brand"><b>BINATAMA</b><em>BUPATI CUP 2027</em><small>TURNAMEN SEPAK BOLA USIA DINI</small></div></header>
+<div class="photo-row"><img class="player-photo" src="${foto}" alt="Foto pemain"><div class="jersey"><small>NO. PUNGGUNG</small><b>${nomor}</b></div></div>
+<div class="player-name">${nama}</div><div class="team">${tim}</div>
+<section class="details"><div><b>TANGGAL LAHIR:</b> ${tanggal}</div><div><b>KATEGORI:</b> ${kategori}</div><div><b>NOMOR PUNGGUNG:</b> ${nomor}</div></section><div class="foot">OFFICIAL PLAYER ID CARD</div></article></body></html>`);
+    win.document.close();
+    pesan.textContent="ID Card siap. Tekan CETAK / SIMPAN PDF untuk menyimpan atau mencetak.";
+  }catch(err){win.close();pesan.textContent="Gagal membuat ID Card: "+(err.message||String(err));}
+  finally{button.disabled=false;button.textContent="LIHAT ID CARD";}
+}
+
 /* TAMPILKAN DAN CARI PEMAIN */
 function renderManagerPlayers(){
   const daftar=document.getElementById("manager-players");
@@ -556,7 +614,9 @@ function renderManagerPlayers(){
     const actions=document.createElement("div");actions.className="player-actions";
     const edit=document.createElement("button");edit.type="button";edit.className="btn btn-blue";edit.textContent="EDIT";edit.onclick=()=>editPlayer(pemain);
     const hapus=document.createElement("button");hapus.type="button";hapus.className="btn btn-danger";hapus.textContent="HAPUS";hapus.onclick=()=>deletePlayer(pemain.id);
-    actions.append(edit,hapus);kartu.append(nama,tanggal,nomor,kategori,actions);
+    const idCard=document.createElement("button");idCard.type="button";idCard.className="btn";idCard.textContent="LIHAT ID CARD";
+    idCard.onclick=()=>showPlayerIdCard(pemain,idCard);
+    actions.append(edit,hapus,idCard);kartu.append(nama,tanggal,nomor,kategori,actions);
     addManagerDocumentBox(kartu,pemain,"Foto pemain","foto_anak",pemain.player_photo_path,"image/jpeg,image/png");
     addManagerDocumentBox(kartu,pemain,"NISN","nisn",pemain.nisn_path,"image/jpeg,image/png,application/pdf");
     addManagerDocumentBox(kartu,pemain,"KIA / Ijazah","kia_ijazah",pemain.identity_path,"image/jpeg,image/png");
